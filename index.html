@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ziyat — платформа возможностей и обучения для школьников Казахстана</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%232F679F%22/><text x=%2216%22 y=%2222%22 font-size=%2218%22 text-anchor=%22middle%22 fill=%22%23E4B795%22 font-family=%22Georgia%22>Z</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#E4B795; --blue:#699ACD; --navy:#2F679F;
+  --ink:#1E2A38; --ink-soft:#54637A; --cream:#FBF5EC; --white:#FFFFFF;
+  --line:#E7DCC9; --success:#3E8E5A; --danger:#C0503E; --warn:#B8863B;
+  --radius:16px; --radius-sm:10px;
+  --shadow:0 10px 28px rgba(47,103,159,.14);
+  --font-d:'Fraunces',serif; --font-b:'Inter',sans-serif;
+  --fs:1;
+}
+[data-theme="dark"]{
+  --cream:#131B26; --white:#1B2532; --ink:#EEF1F4; --ink-soft:#A9B6C6;
+  --line:#2B394B; --shadow:0 10px 30px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{font-size:calc(16px * var(--fs)); scroll-behavior:smooth;}
+body{font-family:var(--font-b); background:var(--cream); color:var(--ink); line-height:1.5; transition:background .25s,color .25s;}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+button, input, select, textarea{font-family:inherit; font-size:1rem; color:inherit;}
+button{cursor:pointer;}
+h1,h2,h3,h4{font-family:var(--font-d); font-weight:600; line-height:1.15; color:var(--ink);}
+.container{max-width:1180px; margin:0 auto; padding:0 24px;}
+::selection{background:var(--sand); color:var(--navy);}
+:focus-visible{outline:3px solid var(--blue); outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important;}}
+
+/* ---------- NAV ---------- */
+.topbar{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--cream) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+.topbar-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1180px; margin:0 auto; gap:16px;}
+.logo{display:flex; align-items:center; gap:10px; font-family:var(--font-d); font-weight:700; font-size:1.5rem; color:var(--navy);}
+.logo .dot{width:34px; height:34px; border-radius:10px; background:linear-gradient(150deg,var(--navy),var(--blue)); color:var(--sand); display:flex; align-items:center; justify-content:center; font-family:var(--font-d); font-weight:700; font-size:1.15rem;}
+.navlinks{display:flex; gap:4px; flex-wrap:wrap;}
+.navlinks a{padding:9px 14px; border-radius:999px; font-weight:600; font-size:.92rem; color:var(--ink-soft); transition:.2s;}
+.navlinks a:hover, .navlinks a.active{background:var(--white); color:var(--navy); box-shadow:var(--shadow);}
+.nav-right{display:flex; align-items:center; gap:8px;}
+.icon-btn{width:38px; height:38px; border-radius:999px; border:1px solid var(--line); background:var(--white); display:flex; align-items:center; justify-content:center; font-size:1rem;}
+select.lang-select{border:1px solid var(--line); background:var(--white); border-radius:999px; padding:8px 10px; font-weight:600; font-size:.85rem;}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:999px; border:none; font-weight:700; font-size:.94rem; transition:.15s; white-space:nowrap;}
+.btn-primary{background:var(--navy); color:#fff;}
+.btn-primary:hover{background:#254f79; transform:translateY(-1px);}
+.btn-accent{background:var(--sand); color:#3A2A17;}
+.btn-accent:hover{filter:brightness(0.96); transform:translateY(-1px);}
+.btn-outline{background:transparent; border:1.5px solid var(--navy); color:var(--navy);}
+.btn-outline:hover{background:var(--navy); color:#fff;}
+.btn-ghost{background:transparent; color:var(--ink-soft); border:1px solid var(--line);}
+.btn-sm{padding:7px 14px; font-size:.82rem;}
+.btn-danger{background:var(--danger); color:#fff;}
+.btn:disabled{opacity:.45; cursor:not-allowed;}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; font-size:.76rem; font-weight:700; letter-spacing:.02em; text-transform:uppercase;}
+.pill-stem{background:#DDEAFB; color:var(--navy);}
+.pill-biz{background:#F7E6D6; color:#8A4B18;}
+.pill-olymp{background:#E8E1F6; color:#5C3D9E;}
+.pill-creative{background:#FCE3E9; color:#A23A56;}
+.pill-lang{background:#DFF3E7; color:#2A7A4E;}
+.pill-volunteer{background:#FFF3D0; color:#8A6A08;}
+.pill-grant{background:#D9F1F1; color:#127373;}
+[data-theme="dark"] .pill{filter:brightness(1.25) saturate(0.9);}
+
+/* ---------- LAYOUT / CARDS ---------- */
+.section{padding:64px 0;}
+.section-tight{padding:36px 0;}
+.eyebrow{font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.76rem; color:var(--navy);}
+.card{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.grid{display:grid; gap:20px;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+@media(max-width:980px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.grid-3,.grid-4,.grid-2{grid-template-columns:1fr;} .navlinks{display:none;} .topbar-inner{flex-wrap:wrap;}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative; overflow:hidden; padding:88px 0 70px; background:radial-gradient(120% 140% at 85% -10%, rgba(105,154,205,.28), transparent 60%), radial-gradient(90% 120% at 0% 110%, rgba(228,183,149,.35), transparent 55%);}
+.hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center;}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.4rem); letter-spacing:-.01em; margin-bottom:18px;}
+.hero p.lead{font-size:1.14rem; color:var(--ink-soft); max-width:52ch; margin-bottom:28px;}
+.hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+.hero-stats{display:flex; gap:28px; margin-top:36px; flex-wrap:wrap;}
+.hero-stats div b{display:block; font-family:var(--font-d); font-size:1.7rem; color:var(--navy);}
+.hero-stats div span{font-size:.82rem; color:var(--ink-soft);}
+.hero-visual{position:relative; aspect-ratio:1/1; border-radius:28px; background:linear-gradient(160deg,var(--navy),var(--blue)); box-shadow:var(--shadow); overflow:hidden; display:flex; align-items:center; justify-content:center;}
+.hero-visual .orb{position:absolute; border-radius:50%; background:var(--sand); opacity:.85;}
+.hero-visual .o1{width:170px;height:170px; top:-40px; right:-40px;}
+.hero-visual .o2{width:90px;height:90px; bottom:30px; left:-20px; background:#fff3;}
+.hero-visual .glyph{font-family:var(--font-d); font-size:5.6rem; color:#fff; position:relative; z-index:2;}
+.hero-visual .cap{position:absolute; bottom:26px; left:26px; right:26px; color:#fff; font-size:.85rem; z-index:2; background:rgba(0,0,0,.18); padding:10px 14px; border-radius:12px; backdrop-filter:blur(4px);}
+
+.feature-card{padding:26px; border-radius:var(--radius);}
+.feature-card .ico{width:44px;height:44px; border-radius:12px; background:var(--cream); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:14px;}
+.feature-card h3{font-size:1.08rem; margin-bottom:8px;}
+.feature-card p{color:var(--ink-soft); font-size:.92rem;}
+
+.opp-card{padding:22px; display:flex; flex-direction:column; gap:10px;}
+.opp-card .top-row{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+.opp-card h3{font-size:1.08rem;}
+.opp-card .meta{display:flex; gap:14px; font-size:.82rem; color:var(--ink-soft); flex-wrap:wrap;}
+.opp-card .desc{font-size:.88rem; color:var(--ink-soft); flex:1;}
+.opp-card .row-btn{display:flex; gap:8px; margin-top:6px;}
+.fav-btn{border:1px solid var(--line); background:var(--white); border-radius:999px; width:38px;height:38px; display:flex; align-items:center; justify-content:center; font-size:1.05rem;}
+.fav-btn.active{background:#FCE3E9; border-color:#F1B6C4; color:#A23A56;}
+.deadline-tag{font-weight:700;}
+.deadline-soon{color:var(--danger);}
+
+.filters{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:26px; align-items:center;}
+.filters select, .filters input[type=text]{padding:10px 14px; border:1px solid var(--line); border-radius:999px; background:var(--white);}
+
+.course-card{overflow:hidden; display:flex; flex-direction:column;}
+.course-thumb{height:150px; background:linear-gradient(140deg,var(--blue),var(--navy)); display:flex; align-items:center; justify-content:center; font-family:var(--font-d); color:#fff; font-size:1.7rem; position:relative;}
+.course-thumb span.badge{position:absolute; top:12px; left:12px; background:rgba(255,255,255,.18); backdrop-filter:blur(3px); padding:4px 10px; border-radius:999px; font-size:.72rem; font-weight:700;}
+.course-body{padding:20px; display:flex; flex-direction:column; gap:10px; flex:1;}
+.progressbar{height:8px; background:var(--line); border-radius:999px; overflow:hidden;}
+.progressbar > i{display:block; height:100%; background:linear-gradient(90deg,var(--blue),var(--navy));}
+
+.form-field{display:flex; flex-direction:column; gap:6px; margin-bottom:16px;}
+.form-field label{font-size:.85rem; font-weight:700; color:var(--ink-soft);}
+.form-field input, .form-field select, .form-field textarea{padding:11px 14px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--white); width:100%;}
+.form-field textarea{resize:vertical; min-height:80px;}
+.check-grid{display:flex; flex-wrap:wrap; gap:10px;}
+.check-chip{border:1.5px solid var(--line); border-radius:999px; padding:9px 16px; font-size:.86rem; font-weight:600; cursor:pointer; background:var(--white);}
+.check-chip.active{background:var(--navy); border-color:var(--navy); color:#fff;}
+
+.auth-wrap{max-width:440px; margin:0 auto; padding:40px 0 80px;}
+.auth-card{padding:34px;}
+.auth-tabs{display:flex; gap:6px; background:var(--cream); padding:5px; border-radius:999px; margin-bottom:24px;}
+.auth-tabs button{flex:1; padding:9px; border:none; background:transparent; border-radius:999px; font-weight:700; color:var(--ink-soft);}
+.auth-tabs button.active{background:var(--white); color:var(--navy); box-shadow:var(--shadow);}
+.oauth-row{display:flex; flex-direction:column; gap:10px; margin:18px 0;}
+.oauth-btn{display:flex; align-items:center; justify-content:center; gap:10px; padding:11px; border-radius:999px; border:1.5px solid var(--line); background:var(--white); font-weight:700;}
+.divider{display:flex; align-items:center; gap:12px; color:var(--ink-soft); font-size:.8rem; margin:18px 0;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--line);}
+.error-box{background:#FCE3E1; color:#8B2E22; padding:10px 14px; border-radius:10px; font-size:.86rem; margin-bottom:14px;}
+.hint{font-size:.8rem; color:var(--ink-soft); margin-top:6px;}
+.demo-box{background:var(--cream); border:1px dashed var(--line); border-radius:12px; padding:12px 14px; font-size:.8rem; color:var(--ink-soft); margin-top:16px;}
+.demo-box b{color:var(--navy);}
+
+/* course detail */
+.course-detail{display:grid; grid-template-columns:1fr 320px; gap:28px; align-items:start;}
+@media(max-width:920px){.course-detail{grid-template-columns:1fr;}}
+.video-wrap{aspect-ratio:16/9; border-radius:var(--radius); overflow:hidden; background:#000; box-shadow:var(--shadow);}
+.video-wrap iframe{width:100%; height:100%; border:none;}
+.lesson-list{display:flex; flex-direction:column; gap:8px;}
+.lesson-item{display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--white);}
+.lesson-item.active{border-color:var(--navy); background:color-mix(in srgb, var(--blue) 8%, var(--white));}
+.lesson-item .num{width:26px;height:26px;border-radius:50%; background:var(--cream); display:flex; align-items:center; justify-content:center; font-size:.78rem; font-weight:700; flex-shrink:0;}
+.lesson-item.done .num{background:var(--success); color:#fff;}
+.lesson-item button{flex:1; text-align:left; background:transparent; border:none;}
+.lesson-item small{display:block; color:var(--ink-soft); font-size:.75rem; margin-top:2px;}
+
+.quiz-q{padding:18px 0; border-bottom:1px solid var(--line);}
+.quiz-opts label{display:flex; gap:10px; align-items:center; padding:10px 12px; border:1px solid var(--line); border-radius:10px; margin-top:8px; cursor:pointer;}
+.quiz-opts label:hover{border-color:var(--blue);}
+.quiz-result{padding:20px; border-radius:14px; margin-top:16px;}
+.quiz-result.pass{background:#E4F4E9; color:#215C36;}
+.quiz-result.fail{background:#FCEAE7; color:#8B3324;}
+
+/* AI assistant */
+.ai-fab{position:fixed; bottom:22px; right:22px; z-index:60; width:60px; height:60px; border-radius:50%; background:linear-gradient(150deg,var(--navy),var(--blue)); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.5rem; box-shadow:var(--shadow); border:none;}
+.ai-panel{position:fixed; bottom:96px; right:22px; z-index:60; width:min(380px,90vw); max-height:70vh; display:flex; flex-direction:column; border-radius:20px; overflow:hidden; box-shadow:var(--shadow);}
+.ai-head{background:linear-gradient(150deg,var(--navy),var(--blue)); color:#fff; padding:16px 18px;}
+.ai-head b{font-family:var(--font-d); font-size:1.05rem;}
+.ai-head small{opacity:.85; display:block; font-size:.74rem; margin-top:2px;}
+.ai-body{background:var(--white); flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px;}
+.ai-msg{max-width:85%; padding:10px 13px; border-radius:14px; font-size:.87rem; line-height:1.45;}
+.ai-msg.user{align-self:flex-end; background:var(--navy); color:#fff; border-bottom-right-radius:4px;}
+.ai-msg.bot{align-self:flex-start; background:var(--cream); border-bottom-left-radius:4px;}
+.ai-input-row{display:flex; gap:8px; padding:12px; border-top:1px solid var(--line); background:var(--white);}
+.ai-input-row input{flex:1; border:1px solid var(--line); border-radius:999px; padding:10px 14px;}
+.ai-input-row button{width:42px;height:42px;border-radius:50%; background:var(--navy); color:#fff; border:none; flex-shrink:0;}
+.typing{display:flex; gap:4px; padding:6px 0;}
+.typing span{width:6px;height:6px;background:var(--ink-soft); border-radius:50%; animation:blink 1.2s infinite;}
+.typing span:nth-child(2){animation-delay:.2s;} .typing span:nth-child(3){animation-delay:.4s;}
+@keyframes blink{0%,80%,100%{opacity:.2} 40%{opacity:1}}
+
+/* dashboard */
+.stat-tile{padding:22px; text-align:center;}
+.stat-tile b{display:block; font-family:var(--font-d); font-size:2rem; color:var(--navy);}
+.stat-tile span{font-size:.82rem; color:var(--ink-soft);}
+.deadline-row{display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); gap:10px;}
+.deadline-row:last-child{border-bottom:none;}
+
+/* calendar */
+.cal-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px;}
+.cal-dow{text-align:center; font-size:.75rem; font-weight:700; color:var(--ink-soft); padding-bottom:6px;}
+.cal-cell{min-height:88px; border:1px solid var(--line); border-radius:10px; padding:6px; background:var(--white); display:flex; flex-direction:column; gap:3px; font-size:.78rem;}
+.cal-cell.muted{opacity:.35;}
+.cal-cell.today{border-color:var(--navy); border-width:2px;}
+.cal-cell .dnum{font-weight:700; font-size:.8rem;}
+.cal-evt{border-radius:6px; padding:2px 6px; font-size:.68rem; font-weight:700; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer;}
+.color-swatch{display:flex; gap:8px; flex-wrap:wrap;}
+.color-swatch span{width:28px;height:28px;border-radius:50%; cursor:pointer; border:2px solid transparent;}
+.color-swatch span.sel{border-color:var(--ink);}
+
+/* modal */
+.modal-overlay{position:fixed; inset:0; background:rgba(20,25,35,.5); z-index:80; display:flex; align-items:center; justify-content:center; padding:20px;}
+.modal-box{background:var(--white); border-radius:20px; padding:28px; width:100%; max-width:480px; max-height:88vh; overflow-y:auto; box-shadow:var(--shadow);}
+.modal-box.wide{max-width:720px;}
+.modal-close{float:right; background:transparent; border:none; font-size:1.3rem; color:var(--ink-soft);}
+
+/* admin */
+.tab-row{display:flex; gap:8px; margin-bottom:24px; flex-wrap:wrap;}
+.tab-btn{padding:10px 18px; border-radius:999px; border:1px solid var(--line); background:var(--white); font-weight:700; font-size:.87rem;}
+.tab-btn.active{background:var(--navy); color:#fff; border-color:var(--navy);}
+table.admin-table{width:100%; border-collapse:collapse;}
+table.admin-table th, table.admin-table td{padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; font-size:.87rem;}
+table.admin-table th{color:var(--ink-soft); font-size:.76rem; text-transform:uppercase; letter-spacing:.05em;}
+
+/* leaderboard */
+.lb-row{display:flex; align-items:center; gap:14px; padding:12px 16px; border-radius:12px;}
+.lb-row.me{background:color-mix(in srgb, var(--sand) 30%, var(--white)); border:1px solid var(--sand);}
+.lb-rank{width:30px;height:30px;border-radius:50%; background:var(--cream); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.85rem; flex-shrink:0;}
+.lb-rank.gold{background:#F4D06F; color:#5A4400;}
+.lb-rank.silver{background:#D8DEE4; color:#40474F;}
+.lb-rank.bronze{background:#E3B48B; color:#5A3316;}
+.streak-flame{color:var(--warn); font-weight:800;}
+
+/* roadmap */
+.rm-item{display:flex; gap:20px; padding:24px 0; border-bottom:1px solid var(--line);}
+.rm-grade{font-family:var(--font-d); font-size:2.2rem; color:var(--navy); width:74px; flex-shrink:0;}
+.rm-item:last-child{border-bottom:none;}
+
+/* certificate */
+.certificate{border:3px solid var(--navy); border-radius:20px; padding:50px; text-align:center; background:linear-gradient(160deg,#fff,var(--cream)); position:relative;}
+.certificate::before{content:''; position:absolute; inset:12px; border:1.5px solid var(--sand); border-radius:12px; pointer-events:none;}
+.certificate h2{font-size:2rem; color:var(--navy); margin:10px 0;}
+.certificate .sig{margin-top:40px; display:flex; justify-content:space-around; font-size:.85rem; color:var(--ink-soft);}
+
+footer{border-top:1px solid var(--line); padding:36px 0; text-align:center; color:var(--ink-soft); font-size:.85rem;}
+.empty-state{text-align:center; padding:60px 20px; color:var(--ink-soft);}
+.empty-state .big{font-size:2.4rem; margin-bottom:10px;}
+.toast{position:fixed; top:20px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--white); padding:12px 22px; border-radius:999px; z-index:100; font-size:.87rem; font-weight:600; box-shadow:var(--shadow);}
+.a11y-bar{display:flex; gap:6px; align-items:center;}
+.badge-role{padding:3px 9px; border-radius:6px; font-size:.68rem; font-weight:800; text-transform:uppercase; background:var(--navy); color:#fff;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* =========================================================================
+   ZIYAT — образовательная платформа-хаб для школьников Казахстана
+   Future Minds Hackathon 2026 · Трек Social Impact
+   Единый статический HTML/JS файл. Данные хранятся в localStorage браузера
+   (при первом деплое/открытии файла напрямую в браузере — всё сохраняется
+   между визитами; в предпросмотре внутри чата Claude хранилище может быть
+   ограничено песочницей — для проверки входа скачайте файл и откройте его
+   в обычном браузере или задеплойте на Vercel/Netlify/GitHub Pages).
+   ========================================================================= */
+
+/* ---------------------------- ПЕРЕВОДЫ UI --------------------------- */
+const TR = {
+ru:{
+ nav_home:"Главная",nav_catalog:"Возможности",nav_courses:"Курсы",nav_calendar:"Календарь",nav_leaderboard:"Рейтинг",nav_roadmap:"Roadmap",
+ login:"Войти",logout:"Выйти",profile:"Личный кабинет",register:"Регистрация",admin:"Админ-панель",teacher:"Панель учителя",coordinator:"Панель координатора",
+ find:"Найти возможности",start:"Начать обучение",theme_title:"Тема",
+ hero_eyebrow:"AI-платформа для школьников Казахстана",
+ hero_h1:"Ziyat — находи возможности и учись в своём темпе",
+ hero_lead:"Олимпиады, гранты и конкурсы со всего Казахстана в одном каталоге, курсы с видеоуроками и мини-тестами, а AI-ассистент объясняет именно то, что ты сейчас смотришь — как персональный наставник.",
+ hero_stat_opps:"возможностей в каталоге", hero_stat_courses:"курсов с видеоуроками", hero_stat_grades:"классы, поддержка на каждом этапе",
+ hero_quote:"«Как ИИ может помочь ученикам Казахстана получать качественное образование независимо от того, где они живут?»",
+ what_eyebrow:"Что такое Ziyat", what_h2:"Один хаб вместо десятка разрозненных чатов и сайтов",
+ f1_h:"Персонализация", f1_p:"Класс, интересы и цели ученика определяют, какие курсы и возможности показываются первыми — без лишнего шума.",
+ f2_h:"AI-ассистент по урокам", f2_p:"Задавай вопросы прямо по видео, которое смотришь — ассистент понимает контекст урока и объясняет простыми словами.",
+ f3_h:"Доступность из любого региона", f3_p:"Не важно, город это или отдалённый посёлок — каталог возможностей и курсы работают одинаково для всех.",
+ f4_h:"Прогресс и обратная связь", f4_p:"Мини-тесты после каждого курса, проценты прохождения и понятная панель прогресса.",
+ f5_h:"Геймификация", f5_p:"Баллы, стрик за ежедневные заходы и рейтинг среди учеников мотивируют заниматься регулярно.",
+ f6_h:"Для учителей и координаторов", f6_p:"Отдельные панели для отслеживания прогресса учеников и добавления новых материалов.",
+ forwhom_eyebrow:"Для кого платформа", forwhom_h2:"Ученики 7–12 классов по всему Казахстану, учителя и координаторы",
+ forwhom_1:"Ученики из регионов с ограниченным доступом к сильным репетиторам", forwhom_2:"Те, кто готовится к ЕНТ, олимпиадам или поступлению",
+ forwhom_3:"Учителя, которым нужен инструмент отслеживания прогресса", forwhom_4:"Координаторы, ведущие учёт по конкретным ученикам",
+ path_h2:"Главная → Регистрация → Каталог возможностей → Курсы → Личный кабинет", path_p:"Такой путь проходит каждый ученик Ziyat — от знакомства с платформой до трекинга собственного прогресса.",
+ login_email:"Email", login_password:"Пароль", oauth_google:"Войти через Google", oauth_apple:"Войти через Apple ID", or_email:"или по почте",
+ demo_title:"Демо-доступы:", demo_student:"Ученик", demo_teacher:"Учитель", demo_coord:"Координатор", demo_admin:"Админ",
+ reg_name:"Имя и фамилия", reg_name_ph:"Введите имя и фамилию", reg_email_ph:"you@example.com", reg_pass_ph:"минимум 6 символов", reg_confirm:"Повторите пароль",
+ err_fill:"Заполните все поля.", err_pwlen:"Пароль должен быть не короче 6 символов.", err_pwmatch:"Пароли не совпадают.", err_exists:"Пользователь с такой почтой уже зарегистрирован.", err_login:"Неверная почта или пароль.",
+ setup_step:"Шаг 1 из 1", setup_h2:"Расскажи о себе", setup_grade:"Класс", setup_grade_ph:"Выберите класс", setup_grade_unit:"класс",
+ setup_interests:"Интересы", setup_goal:"Цель обучения", setup_save:"Сохранить и продолжить",
+ goal_ent:"Подготовка к ЕНТ", goal_olymp:"Подготовка к олимпиаде", goal_repeat:"Повторение темы", goal_uni:"Поступление в вуз",
+ catalog_h2:"Каталог возможностей", filter_alldir:"Все направления", filter_anygrade:"Любой класс", filter_bydeadline:"По дедлайну", filter_byaz:"По алфавиту",
+ results_word:"результатов", empty_search:"Ничего не найдено по выбранным фильтрам.", apply_btn:"Подать заявку", applied_btn:"Заявка подана ✓",
+ grade_word:"класс", deadline_prefix:"до", deadline_days:"дн.", deadline_over:"завершено", apply_success:"Заявка отправлена! +5 баллов",
+ courses_h2:"Курсы", lessons_word:"уроков", minitest_word:"мини-тест", pct_done:"пройдено", open_course:"Открыть курс →",
+ course_not_found:"Курс не найден.", subtitles_hint:"🦻 Субтитры и автоперевод доступны через значок «CC» в плеере YouTube — платформа поддерживает просмотр с субтитрами для людей с нарушением слуха.",
+ mark_done:"Отметить как пройдено", already_done:"Урок пройден ✓", login_to_track:"Войдите, чтобы отслеживать прогресс",
+ minitest_title:"Мини-тест по курсу", minitest_locked:"Пройдите все", minitest_locked2:"уроков, чтобы открыть тест.",
+ quiz_check:"Проверить ответы", quiz_passed:"Тест пройден! 🎉", quiz_notyet:"Пока не сдано", quiz_result_word:"Результат", quiz_need60:"Нужно набрать от 60%. Попробуйте ещё раз.", quiz_cert_ready:"Сертификат уже доступен ниже.", quiz_retry:"Пройти тест заново",
+ lesson_word_min:"мин", course_lessons_title:"Уроки курса", get_cert:"🎓 Получить сертификат",
+ hi_word:"Привет,", points_word:"баллов", days_streak:"дней подряд", in_favs:"в избранном", courses_started:"курсов начато",
+ my_courses:"Мои курсы", no_courses_yet:"Вы ещё не начали ни одного курса.", go_to_courses:"Перейти к курсам →",
+ upcoming_deadlines:"Ближайшие дедлайны", no_deadlines:"Нет отслеживаемых дедлайнов. Добавьте возможности в избранное.",
+ fav_opps:"⭐ Избранные возможности", fav_empty:"Пока пусто — добавляйте возможности сердечком в каталоге.",
+ recs_title:"Рекомендации под ваши интересы", recs_empty:"Укажите интересы в настройках профиля, чтобы получать рекомендации.", open_word:"Открыть",
+ profile_settings:"Настройки профиля", shop_link:"🛍 Магазин баллов",
+ my_calendar:"Мой календарь —", add_event:"+ Добавить событие", new_event:"Новое событие", ev_title:"Название", ev_title_ph:"Например: Повторение алгебры",
+ ev_start:"Дата начала", ev_end:"Дата окончания", ev_color:"Цвет", ev_note:"Заметка (необязательно)", ev_add:"Добавить в календарь", confirm_del_event:"Удалить это событие?",
+ leaderboard_h2:"Рейтинг учеников", no_students_lb:"Пока нет учеников в рейтинге.",
+ shop_eyebrow:"Магазин", shop_h2:"Магазин баллов", shop_hint1:"У вас", shop_hint2:"баллов — зарабатывайте их за прохождение уроков, тесты и ежедневный стрик.",
+ shop_buy:"Купить", shop_owned:"Получено ✓",
+ roadmap_h2:"Твой персональный Roadmap", roadmap_generic_h2:"Roadmap для 7–12 классов",
+ roadmap_intro:"Пройди короткую диагностику (5–6 минут), и мы построим roadmap именно под твою цель, класс и уровень — а не одинаковый план для всех.",
+ roadmap_cta:"Пройти диагностику →", roadmap_retake:"Пройти диагностику заново", roadmap_login_hint:"Войдите или зарегистрируйтесь, чтобы получить roadmap под вашу личную цель.",
+ diag_eyebrow:"Диагностика (≈5–6 минут)", diag_h2:"Расскажи о своей цели", diag_next:"Далее →", diag_prev:"← Назад", diag_finish:"Построить мой roadmap",
+ diag_q_grade:"В каком ты классе?", diag_q_goal:"Какая у тебя главная цель?", diag_q_subject:"Какой предмет для тебя приоритетный?",
+ diag_q_level:"Как ты оцениваешь свой текущий уровень по этому предмету?", diag_q_time:"Сколько времени в неделю готов уделять учёбе на платформе?",
+ diag_q_format:"Какой формат подготовки тебе ближе?",
+ lvl_low:"Начальный — многое непонятно", lvl_mid:"Средний — знаю основы", lvl_high:"Продвинутый — нужна практика на сложном уровне",
+ time_1_2:"1–2 часа", time_3_5:"3–5 часов", time_6plus:"6+ часов",
+ fmt_video:"Видеоуроки и тесты", fmt_olymp:"Олимпиады и соревнования", fmt_mix:"Смешанный формат",
+ roadmap_step:"Этап", roadmap_your_courses:"Рекомендованные курсы", roadmap_your_opps:"Рекомендованные возможности", roadmap_no_match:"Пока нет точных совпадений — загляните в общий каталог.",
+ settings_eyebrow:"Настройки", settings_h2:"Настройки профиля", settings_profile_h:"Профиль", settings_name:"Имя", settings_grade:"Класс", settings_interests:"Интересы", settings_save:"Сохранить",
+ settings_a11y_h:"Специальные возможности", settings_fontsize:"Размер шрифта:", settings_a11y_hint:"Видео на курсах поддерживают субтитры YouTube (значок «CC» в плеере) для учеников с нарушением слуха.",
+ settings_tg_h:"Telegram-уведомления", settings_tg_p:"О приближающихся дедлайнах и новых курсах. Для реальной отправки сообщений на проде нужно подключить Telegram Bot API на бэкенде (см. README).",
+ settings_tg_toggle:"Включить уведомления (демо)", settings_logout:"Выйти из аккаунта", tg_on:"Уведомления включены (демо)", tg_off:"Уведомления выключены",
+ cert_unavailable:"Сертификат недоступен — сначала пройдите курс и тест.", cert_title:"СЕРТИФИКАТ", cert_confirms:"Ziyat подтверждает, что", cert_completed:"успешно завершил(а) курс", cert_date:"Дата:", cert_print:"🖨 Распечатать / сохранить PDF",
+ admin_h2:"Админ-панель", tab_opps:"Возможности", tab_courses:"Курсы", tab_users:"Пользователи",
+ opps_list:"Список возможностей", add_opp:"+ Добавить возможность", th_title:"Название", th_dir:"Направление", th_grade:"Класс", th_deadline:"Дедлайн", edit_btn:"Изменить", delete_btn:"Удалить",
+ courses_list:"Список курсов", add_course:"+ Добавить курс", th_lessons:"Уроков",
+ users_list:"Пользователи", th_name:"Имя", th_email:"Email", th_role:"Роль", th_points:"Баллы",
+ confirm_del_opp:"Удалить эту возможность?", confirm_del_course:"Удалить этот курс?", saved_word:"Сохранено", opp_saved:"Сохранено", course_saved:"Курс сохранён",
+ teacher_h2:"Панель учителя", teacher_mycourses:"Мои курсы", teacher_student_progress:"Прогресс учеников", no_students:"Пока нет зарегистрированных учеников.",
+ teacher_add_lesson_h:"Добавить занятие в календарь", teacher_add_lesson_btn:"+ Добавить урок в свой календарь", courses_word:"курсов",
+ coord_h2:"Панель координатора", coord_track:"Учёт по ученику:", coord_grade_word:"Класс:", coord_points_word:"Баллы:", coord_streak_word:"Стрик:", coord_days_word:"дн.",
+ coord_no_notes:"Заметок пока нет.", coord_new_note:"Новая заметка", coord_note_ph:"Например: показал прогресс в олимпиадной подготовке...", coord_add_note:"Добавить заметку",
+ coord_students_list:"Список учеников", coord_no_students:"Нет учеников для отображения.",
+ ai_title:"AI-ассистент Ziyat", ai_by_lesson:"Отвечает по уроку:", ai_ask_platform:"Задай вопрос про учёбу или платформу",
+ ai_greeting:"Привет! Я помогу разобраться с материалом урока или подскажу, какую возможность выбрать. О чём хочешь спросить?",
+ ai_placeholder:"Спросите что-нибудь...", ai_quick_explain:"Объясни проще", ai_quick_example:"Приведи пример", ai_quick_check:"Проверь моё понимание", ai_quick_summary:"Кратко перескажи урок",
+ modal_new_event:"Новое событие", modal_add_opp:"Добавить возможность", modal_edit_opp:"Редактировать возможность", modal_add_course:"Добавить курс", modal_edit_course:"Редактировать курс",
+ form_direction:"Направление", form_grades_ex:"Классы (напр. 9-11)", form_deadline:"Дедлайн", form_desc:"Описание", form_save:"Сохранить",
+ form_course_title:"Название курса", form_emoji:"Эмодзи-обложка", form_lessons_raw:"Уроки (Название | YouTube ID | Описание — по одному в строке)", form_lessons_hint:"YouTube ID — это часть ссылки после watch?v=", form_save_course:"Сохранить курс",
+ access_denied_h:"Доступ ограничен", access_denied_p:"У вашей роли нет доступа к этому разделу.",
+ pts_lesson:"+10 баллов за урок ✅", pts_quiz:"Тест пройден! +30 баллов и сертификат 🎓", profile_saved:"Профиль сохранён",
+ footer_line1:"— платформа возможностей и персонализированного обучения для школьников Казахстана.",
+ footer_line2:"Проект команды Future Minds Hub · Future Minds Hackathon 2026 · трек Social Impact",
+ lb_pts:"б.", certif_word:"класс"
+},
+kz:{
+ nav_home:"Басты бет",nav_catalog:"Мүмкіндіктер",nav_courses:"Курстар",nav_calendar:"Күнтізбе",nav_leaderboard:"Рейтинг",nav_roadmap:"Roadmap",
+ login:"Кіру",logout:"Шығу",profile:"Жеке кабинет",register:"Тіркелу",admin:"Админ-панель",teacher:"Мұғалім панелі",coordinator:"Координатор панелі",
+ find:"Мүмкіндіктерді табу",start:"Оқуды бастау",theme_title:"Тема",
+ hero_eyebrow:"Қазақстан оқушыларына арналған AI-платформа",
+ hero_h1:"Ziyat — мүмкіндіктерді тауып, өз қарқыныңмен оқы",
+ hero_lead:"Қазақстанның барлық олимпиадалары, гранттары мен байқаулары бір каталогта, бейнесабақтары мен мини-тесттері бар курстар, ал AI-көмекші сен қазір көріп отырған материалды жеке ментор ретінде түсіндіреді.",
+ hero_stat_opps:"каталогтағы мүмкіндіктер", hero_stat_courses:"бейнесабақты курс", hero_stat_grades:"сынып, әр кезеңде қолдау",
+ hero_quote:"«ЖИ Қазақстан оқушыларына қай жерде тұрса да сапалы білім алуға қалай көмектесе алады?»",
+ what_eyebrow:"Ziyat дегеніміз не", what_h2:"Ондаған бөлек чат пен сайттың орнына бір хаб",
+ f1_h:"Дербестендіру", f1_p:"Оқушының сыныбы, қызығушылығы мен мақсаты алдымен қандай курс пен мүмкіндіктер көрсетілетінін анықтайды.",
+ f2_h:"Сабақ бойынша AI-көмекші", f2_p:"Көріп отырған видео бойынша тікелей сұрақ қой — көмекші сабақ контекстін түсінеді және қарапайым тілмен түсіндіреді.",
+ f3_h:"Кез келген өңірден қолжетімділік", f3_p:"Қала болсын, шалғай ауыл болсын — мүмкіндіктер каталогы мен курстар барлығына бірдей жұмыс істейді.",
+ f4_h:"Прогресс пен кері байланыс", f4_p:"Әр курстан кейінгі мини-тесттер, өту пайызы және түсінікті прогресс панелі.",
+ f5_h:"Геймификация", f5_p:"Ұпайлар, күнделікті кіру үшін streak және оқушылар арасындағы рейтинг тұрақты оқуға ынталандырады.",
+ f6_h:"Мұғалімдер мен координаторларға", f6_p:"Оқушылардың прогресін бақылауға және жаңа материал қосуға арналған бөлек тақталар.",
+ forwhom_eyebrow:"Платформа кімге арналған", forwhom_h2:"Бүкіл Қазақстан бойынша 7–12 сынып оқушылары, мұғалімдер мен координаторлар",
+ forwhom_1:"Күшті репетиторға қолжетімділігі шектеулі өңір оқушылары", forwhom_2:"ҰБТ-ге, олимпиадаларға немесе түсуге дайындалатындар",
+ forwhom_3:"Прогресті бақылау құралы қажет мұғалімдер", forwhom_4:"Нақты оқушы бойынша есеп жүргізетін координаторлар",
+ path_h2:"Басты бет → Тіркелу → Мүмкіндіктер каталогы → Курстар → Жеке кабинет", path_p:"Ziyat-тің әрбір оқушысы осы жолдан өтеді — платформамен танысудан бастап өз прогресін бақылауға дейін.",
+ login_email:"Email", login_password:"Құпия сөз", oauth_google:"Google арқылы кіру", oauth_apple:"Apple ID арқылы кіру", or_email:"немесе email арқылы",
+ demo_title:"Демо-кірулер:", demo_student:"Оқушы", demo_teacher:"Мұғалім", demo_coord:"Координатор", demo_admin:"Админ",
+ reg_name:"Аты-жөні", reg_name_ph:"Аты-жөніңізді енгізіңіз", reg_email_ph:"you@example.com", reg_pass_ph:"кемінде 6 таңба", reg_confirm:"Құпия сөзді қайталаңыз",
+ err_fill:"Барлық өрісті толтырыңыз.", err_pwlen:"Құпия сөз кемінде 6 таңбадан тұруы керек.", err_pwmatch:"Құпия сөздер сәйкес келмейді.", err_exists:"Бұл email-мен пайдаланушы бұрыннан тіркелген.", err_login:"Email немесе құпия сөз қате.",
+ setup_step:"1-қадам / 1", setup_h2:"Өзің туралы айт", setup_grade:"Сынып", setup_grade_ph:"Сыныпты таңдаңыз", setup_grade_unit:"сынып",
+ setup_interests:"Қызығушылықтар", setup_goal:"Оқу мақсаты", setup_save:"Сақтап, жалғастыру",
+ goal_ent:"ҰБТ-ге дайындық", goal_olymp:"Олимпиадаға дайындық", goal_repeat:"Тақырыпты қайталау", goal_uni:"ЖОО-ға түсу",
+ catalog_h2:"Мүмкіндіктер каталогы", filter_alldir:"Барлық бағыттар", filter_anygrade:"Кез келген сынып", filter_bydeadline:"Мерзімі бойынша", filter_byaz:"Алфавит бойынша",
+ results_word:"нәтиже", empty_search:"Таңдалған сүзгілер бойынша ештеңе табылмады.", apply_btn:"Өтінім беру", applied_btn:"Өтінім жіберілді ✓",
+ grade_word:"сынып", deadline_prefix:"дейін", deadline_days:"күн", deadline_over:"аяқталды", apply_success:"Өтінім жіберілді! +5 ұпай",
+ courses_h2:"Курстар", lessons_word:"сабақ", minitest_word:"мини-тест", pct_done:"өтілді", open_course:"Курсты ашу →",
+ course_not_found:"Курс табылмады.", subtitles_hint:"🦻 Субтитрлер мен автоаударма YouTube ойнатқышындағы «CC» белгішесі арқылы қолжетімді — платформа есту қабілеті шектеулі оқушыларға субтитрмен көруді қолдайды.",
+ mark_done:"Өтілді деп белгілеу", already_done:"Сабақ өтілді ✓", login_to_track:"Прогресті бақылау үшін кіріңіз",
+ minitest_title:"Курс бойынша мини-тест", minitest_locked:"Тестті ашу үшін барлық", minitest_locked2:"сабақты өтіңіз.",
+ quiz_check:"Жауаптарды тексеру", quiz_passed:"Тест тапсырылды! 🎉", quiz_notyet:"Әлі тапсырылмады", quiz_result_word:"Нәтиже", quiz_need60:"Кемінде 60% жинау керек. Қайта көріңіз.", quiz_cert_ready:"Сертификат төменде қолжетімді.", quiz_retry:"Тестті қайта тапсыру",
+ lesson_word_min:"мин", course_lessons_title:"Курс сабақтары", get_cert:"🎓 Сертификат алу",
+ hi_word:"Сәлем,", points_word:"ұпай", days_streak:"күн қатарынан", in_favs:"таңдаулыда", courses_started:"курс басталды",
+ my_courses:"Менің курстарым", no_courses_yet:"Сіз әлі бірде-бір курсты бастаған жоқсыз.", go_to_courses:"Курстарға өту →",
+ upcoming_deadlines:"Жақындаған мерзімдер", no_deadlines:"Бақыланатын мерзімдер жоқ. Мүмкіндіктерді таңдаулыға қосыңыз.",
+ fav_opps:"⭐ Таңдаулы мүмкіндіктер", fav_empty:"Әзірге бос — каталогта жүрекше арқылы қосыңыз.",
+ recs_title:"Қызығушылығыңызға сай ұсыныстар", recs_empty:"Ұсыныс алу үшін профиль баптауларында қызығушылықтарды көрсетіңіз.", open_word:"Ашу",
+ profile_settings:"Профиль баптаулары", shop_link:"🛍 Ұпай дүкені",
+ my_calendar:"Менің күнтізбем —", add_event:"+ Оқиға қосу", new_event:"Жаңа оқиға", ev_title:"Атауы", ev_title_ph:"Мысалы: Алгебраны қайталау",
+ ev_start:"Басталу күні", ev_end:"Аяқталу күні", ev_color:"Түс", ev_note:"Ескертпе (міндетті емес)", ev_add:"Күнтізбеге қосу", confirm_del_event:"Бұл оқиғаны жою керек пе?",
+ leaderboard_h2:"Оқушылар рейтингі", no_students_lb:"Рейтингте әлі оқушы жоқ.",
+ shop_eyebrow:"Дүкен", shop_h2:"Ұпай дүкені", shop_hint1:"Сізде", shop_hint2:"ұпай бар — оларды сабақтарды өту, тесттер және күнделікті streak үшін жинаңыз.",
+ shop_buy:"Сатып алу", shop_owned:"Алынды ✓",
+ roadmap_h2:"Сенің жеке Roadmap-ың", roadmap_generic_h2:"7–12 сыныпқа арналған Roadmap",
+ roadmap_intro:"Қысқа диагностикадан өт (5–6 минут), сонда біз бәріне бірдей емес, дәл сенің мақсатың, сыныбың мен деңгейің бойынша roadmap құрамыз.",
+ roadmap_cta:"Диагностикадан өту →", roadmap_retake:"Диагностиканы қайта өту", roadmap_login_hint:"Жеке мақсатыңызға сай roadmap алу үшін кіріңіз немесе тіркеліңіз.",
+ diag_eyebrow:"Диагностика (≈5–6 минут)", diag_h2:"Мақсатың туралы айт", diag_next:"Келесі →", diag_prev:"← Артқа", diag_finish:"Roadmap-ымды құру",
+ diag_q_grade:"Сен қай сыныптасың?", diag_q_goal:"Сенің басты мақсатың қандай?", diag_q_subject:"Қай пән сен үшін басым?",
+ diag_q_level:"Осы пән бойынша қазіргі деңгейіңді қалай бағалайсың?", diag_q_time:"Платформада аптасына оқуға қанша уақыт бөле аласың?",
+ diag_q_format:"Саған қандай дайындық форматы жақын?",
+ lvl_low:"Бастапқы — көбі түсініксіз", lvl_mid:"Орта — негіздерін білемін", lvl_high:"Жоғары — күрделі деңгейде тәжірибе керек",
+ time_1_2:"1–2 сағат", time_3_5:"3–5 сағат", time_6plus:"6+ сағат",
+ fmt_video:"Бейнесабақтар мен тесттер", fmt_olymp:"Олимпиадалар мен жарыстар", fmt_mix:"Аралас формат",
+ roadmap_step:"Кезең", roadmap_your_courses:"Ұсынылған курстар", roadmap_your_opps:"Ұсынылған мүмкіндіктер", roadmap_no_match:"Әзірге дәл сәйкестік жоқ — жалпы каталогты қараңыз.",
+ settings_eyebrow:"Баптаулар", settings_h2:"Профиль баптаулары", settings_profile_h:"Профиль", settings_name:"Аты", settings_grade:"Сынып", settings_interests:"Қызығушылықтар", settings_save:"Сақтау",
+ settings_a11y_h:"Арнайы мүмкіндіктер", settings_fontsize:"Қаріп өлшемі:", settings_a11y_hint:"Курстардағы видеолар есту қабілеті шектеулі оқушылар үшін YouTube субтитрлерін («CC» белгішесі) қолдайды.",
+ settings_tg_h:"Telegram хабарламалары", settings_tg_p:"Жақындаған мерзімдер мен жаңа курстар туралы. Нақты хабарлама жіберу үшін серверде Telegram Bot API қосу қажет (README қараңыз).",
+ settings_tg_toggle:"Хабарламаларды қосу (демо)", settings_logout:"Аккаунттан шығу", tg_on:"Хабарламалар қосылды (демо)", tg_off:"Хабарламалар өшірілді",
+ cert_unavailable:"Сертификат қолжетімсіз — алдымен курс пен тестті өтіңіз.", cert_title:"СЕРТИФИКАТ", cert_confirms:"Ziyat мынаны растайды:", cert_completed:"курсты сәтті аяқтады", cert_date:"Күні:", cert_print:"🖨 Басып шығару / PDF сақтау",
+ admin_h2:"Админ-панель", tab_opps:"Мүмкіндіктер", tab_courses:"Курстар", tab_users:"Пайдаланушылар",
+ opps_list:"Мүмкіндіктер тізімі", add_opp:"+ Мүмкіндік қосу", th_title:"Атауы", th_dir:"Бағыты", th_grade:"Сынып", th_deadline:"Мерзімі", edit_btn:"Өзгерту", delete_btn:"Жою",
+ courses_list:"Курстар тізімі", add_course:"+ Курс қосу", th_lessons:"Сабақтар",
+ users_list:"Пайдаланушылар", th_name:"Аты", th_email:"Email", th_role:"Рөлі", th_points:"Ұпай",
+ confirm_del_opp:"Бұл мүмкіндікті жою керек пе?", confirm_del_course:"Бұл курсты жою керек пе?", saved_word:"Сақталды", opp_saved:"Сақталды", course_saved:"Курс сақталды",
+ teacher_h2:"Мұғалім панелі", teacher_mycourses:"Менің курстарым", teacher_student_progress:"Оқушылар прогресі", no_students:"Әзірге тіркелген оқушы жоқ.",
+ teacher_add_lesson_h:"Күнтізбеге сабақ қосу", teacher_add_lesson_btn:"+ Күнтізбеге сабақ қосу", courses_word:"курс",
+ coord_h2:"Координатор панелі", coord_track:"Оқушы бойынша есеп:", coord_grade_word:"Сынып:", coord_points_word:"Ұпай:", coord_streak_word:"Streak:", coord_days_word:"күн",
+ coord_no_notes:"Әзірге ескертпе жоқ.", coord_new_note:"Жаңа ескертпе", coord_note_ph:"Мысалы: олимпиадаға дайындықта прогресс көрсетті...", coord_add_note:"Ескертпе қосу",
+ coord_students_list:"Оқушылар тізімі", coord_no_students:"Көрсетуге оқушы жоқ.",
+ ai_title:"Ziyat AI-көмекшісі", ai_by_lesson:"Сабақ бойынша жауап береді:", ai_ask_platform:"Оқу немесе платформа туралы сұрақ қой",
+ ai_greeting:"Сәлем! Мен сабақ материалын түсінуге немесе қандай мүмкіндікті таңдау керектігін анықтауға көмектесемін. Немен қызығасың?",
+ ai_placeholder:"Бірдеңе сұраңыз...", ai_quick_explain:"Қарапайым түсіндір", ai_quick_example:"Мысал келтір", ai_quick_check:"Түсінігімді тексер", ai_quick_summary:"Сабақты қысқаша айт",
+ modal_new_event:"Жаңа оқиға", modal_add_opp:"Мүмкіндік қосу", modal_edit_opp:"Мүмкіндікті өзгерту", modal_add_course:"Курс қосу", modal_edit_course:"Курсты өзгерту",
+ form_direction:"Бағыты", form_grades_ex:"Сыныптар (мыс. 9-11)", form_deadline:"Мерзімі", form_desc:"Сипаттама", form_save:"Сақтау",
+ form_course_title:"Курс атауы", form_emoji:"Эмодзи-мұқаба", form_lessons_raw:"Сабақтар (Атауы | YouTube ID | Сипаттама — әр жолда біреу)", form_lessons_hint:"YouTube ID — сілтемедегі watch?v= кейінгі бөлік", form_save_course:"Курсты сақтау",
+ access_denied_h:"Қолжетімділік шектеулі", access_denied_p:"Сіздің рөліңізде бұл бөлімге қолжетімділік жоқ.",
+ pts_lesson:"Сабақ үшін +10 ұпай ✅", pts_quiz:"Тест тапсырылды! +30 ұпай және сертификат 🎓", profile_saved:"Профиль сақталды",
+ footer_line1:"— Қазақстан оқушыларына арналған мүмкіндіктер мен дербестендірілген оқыту платформасы.",
+ footer_line2:"Future Minds Hub командасының жобасы · Future Minds Hackathon 2026 · Social Impact бағыты",
+ lb_pts:"ұп.", certif_word:"сынып"
+},
+en:{
+ nav_home:"Home",nav_catalog:"Opportunities",nav_courses:"Courses",nav_calendar:"Calendar",nav_leaderboard:"Leaderboard",nav_roadmap:"Roadmap",
+ login:"Log in",logout:"Log out",profile:"Dashboard",register:"Sign up",admin:"Admin panel",teacher:"Teacher panel",coordinator:"Coordinator panel",
+ find:"Find opportunities",start:"Start learning",theme_title:"Theme",
+ hero_eyebrow:"An AI platform for Kazakhstani students",
+ hero_h1:"Ziyat — find opportunities and learn at your own pace",
+ hero_lead:"Olympiads, grants and competitions from across Kazakhstan in one catalog, courses with video lessons and quizzes, and an AI assistant that explains exactly what you're watching — like a personal mentor.",
+ hero_stat_opps:"opportunities in the catalog", hero_stat_courses:"courses with video lessons", hero_stat_grades:"grades, supported at every stage",
+ hero_quote:"“How can AI help students across Kazakhstan get quality education no matter where they live?”",
+ what_eyebrow:"What is Ziyat", what_h2:"One hub instead of a dozen scattered chats and websites",
+ f1_h:"Personalization", f1_p:"A student's grade, interests and goals decide which courses and opportunities show up first — no noise.",
+ f2_h:"AI assistant for lessons", f2_p:"Ask questions right about the video you're watching — the assistant understands the lesson's context and explains it simply.",
+ f3_h:"Accessible from any region", f3_p:"City or remote village — the opportunity catalog and courses work the same for everyone.",
+ f4_h:"Progress and feedback", f4_p:"Mini-quizzes after every course, completion percentages and a clear progress dashboard.",
+ f5_h:"Gamification", f5_p:"Points, a daily-login streak and a leaderboard among students keep learning consistent.",
+ f6_h:"For teachers and coordinators", f6_p:"Dedicated panels for tracking student progress and adding new materials.",
+ forwhom_eyebrow:"Who it's for", forwhom_h2:"Grade 7–12 students across Kazakhstan, teachers and coordinators",
+ forwhom_1:"Students in regions with limited access to strong tutors", forwhom_2:"Those preparing for UNT, olympiads or admissions",
+ forwhom_3:"Teachers who need a tool to track progress", forwhom_4:"Coordinators tracking specific students",
+ path_h2:"Home → Sign up → Opportunity catalog → Courses → Dashboard", path_p:"This is the path every Ziyat student takes — from discovering the platform to tracking their own progress.",
+ login_email:"Email", login_password:"Password", oauth_google:"Continue with Google", oauth_apple:"Continue with Apple ID", or_email:"or by email",
+ demo_title:"Demo accounts:", demo_student:"Student", demo_teacher:"Teacher", demo_coord:"Coordinator", demo_admin:"Admin",
+ reg_name:"Full name", reg_name_ph:"Enter your full name", reg_email_ph:"you@example.com", reg_pass_ph:"at least 6 characters", reg_confirm:"Confirm password",
+ err_fill:"Please fill in all fields.", err_pwlen:"Password must be at least 6 characters.", err_pwmatch:"Passwords do not match.", err_exists:"A user with this email is already registered.", err_login:"Incorrect email or password.",
+ setup_step:"Step 1 of 1", setup_h2:"Tell us about yourself", setup_grade:"Grade", setup_grade_ph:"Choose your grade", setup_grade_unit:"grade",
+ setup_interests:"Interests", setup_goal:"Learning goal", setup_save:"Save and continue",
+ goal_ent:"UNT exam prep", goal_olymp:"Olympiad prep", goal_repeat:"Topic review", goal_uni:"University admission",
+ catalog_h2:"Opportunity catalog", filter_alldir:"All directions", filter_anygrade:"Any grade", filter_bydeadline:"By deadline", filter_byaz:"A–Z",
+ results_word:"results", empty_search:"Nothing found for the selected filters.", apply_btn:"Apply", applied_btn:"Application sent ✓",
+ grade_word:"grade", deadline_prefix:"by", deadline_days:"days", deadline_over:"closed", apply_success:"Application sent! +5 points",
+ courses_h2:"Courses", lessons_word:"lessons", minitest_word:"mini-quiz", pct_done:"completed", open_course:"Open course →",
+ course_not_found:"Course not found.", subtitles_hint:"🦻 Subtitles and auto-translation are available via the “CC” icon in the YouTube player — the platform supports subtitled viewing for hearing-impaired students.",
+ mark_done:"Mark as completed", already_done:"Lesson completed ✓", login_to_track:"Log in to track your progress",
+ minitest_title:"Course mini-quiz", minitest_locked:"Complete all", minitest_locked2:"lessons to unlock the quiz.",
+ quiz_check:"Check answers", quiz_passed:"Quiz passed! 🎉", quiz_notyet:"Not passed yet", quiz_result_word:"Result", quiz_need60:"You need at least 60%. Try again.", quiz_cert_ready:"Your certificate is available below.", quiz_retry:"Retake the quiz",
+ lesson_word_min:"min", course_lessons_title:"Course lessons", get_cert:"🎓 Get certificate",
+ hi_word:"Hi,", points_word:"points", days_streak:"day streak", in_favs:"in favorites", courses_started:"courses started",
+ my_courses:"My courses", no_courses_yet:"You haven't started any course yet.", go_to_courses:"Go to courses →",
+ upcoming_deadlines:"Upcoming deadlines", no_deadlines:"No tracked deadlines. Add opportunities to your favorites.",
+ fav_opps:"⭐ Favorite opportunities", fav_empty:"Nothing here yet — add opportunities with the heart icon in the catalog.",
+ recs_title:"Recommended for your interests", recs_empty:"Set your interests in profile settings to get recommendations.", open_word:"Open",
+ profile_settings:"Profile settings", shop_link:"🛍 Points shop",
+ my_calendar:"My calendar —", add_event:"+ Add event", new_event:"New event", ev_title:"Title", ev_title_ph:"e.g. Algebra review",
+ ev_start:"Start date", ev_end:"End date", ev_color:"Color", ev_note:"Note (optional)", ev_add:"Add to calendar", confirm_del_event:"Delete this event?",
+ leaderboard_h2:"Student leaderboard", no_students_lb:"No students on the leaderboard yet.",
+ shop_eyebrow:"Shop", shop_h2:"Points shop", shop_hint1:"You have", shop_hint2:"points — earn more by finishing lessons, quizzes and your daily streak.",
+ shop_buy:"Buy", shop_owned:"Owned ✓",
+ roadmap_h2:"Your personal roadmap", roadmap_generic_h2:"Roadmap for grades 7–12",
+ roadmap_intro:"Take a short diagnostic (5–6 minutes) and we'll build a roadmap for your exact goal, grade and level — not a one-size-fits-all plan.",
+ roadmap_cta:"Take the diagnostic →", roadmap_retake:"Retake the diagnostic", roadmap_login_hint:"Log in or sign up to get a roadmap built around your personal goal.",
+ diag_eyebrow:"Diagnostic (≈5–6 minutes)", diag_h2:"Tell us about your goal", diag_next:"Next →", diag_prev:"← Back", diag_finish:"Build my roadmap",
+ diag_q_grade:"What grade are you in?", diag_q_goal:"What's your main goal?", diag_q_subject:"Which subject matters most to you?",
+ diag_q_level:"How would you rate your current level in this subject?", diag_q_time:"How much time per week can you spend on the platform?",
+ diag_q_format:"Which prep format suits you best?",
+ lvl_low:"Beginner — a lot is unclear", lvl_mid:"Intermediate — I know the basics", lvl_high:"Advanced — I need practice at a harder level",
+ time_1_2:"1–2 hours", time_3_5:"3–5 hours", time_6plus:"6+ hours",
+ fmt_video:"Video lessons and quizzes", fmt_olymp:"Olympiads and competitions", fmt_mix:"Mixed format",
+ roadmap_step:"Stage", roadmap_your_courses:"Recommended courses", roadmap_your_opps:"Recommended opportunities", roadmap_no_match:"No exact matches yet — check the general catalog.",
+ settings_eyebrow:"Settings", settings_h2:"Profile settings", settings_profile_h:"Profile", settings_name:"Name", settings_grade:"Grade", settings_interests:"Interests", settings_save:"Save",
+ settings_a11y_h:"Accessibility", settings_fontsize:"Font size:", settings_a11y_hint:"Course videos support YouTube subtitles (the “CC” icon in the player) for hearing-impaired students.",
+ settings_tg_h:"Telegram notifications", settings_tg_p:"About upcoming deadlines and new courses. To actually send messages in production, connect the Telegram Bot API on a backend (see README).",
+ settings_tg_toggle:"Enable notifications (demo)", settings_logout:"Log out", tg_on:"Notifications enabled (demo)", tg_off:"Notifications disabled",
+ cert_unavailable:"Certificate unavailable — complete the course and quiz first.", cert_title:"CERTIFICATE", cert_confirms:"Ziyat confirms that", cert_completed:"has successfully completed the course", cert_date:"Date:", cert_print:"🖨 Print / save as PDF",
+ admin_h2:"Admin panel", tab_opps:"Opportunities", tab_courses:"Courses", tab_users:"Users",
+ opps_list:"List of opportunities", add_opp:"+ Add opportunity", th_title:"Title", th_dir:"Direction", th_grade:"Grade", th_deadline:"Deadline", edit_btn:"Edit", delete_btn:"Delete",
+ courses_list:"List of courses", add_course:"+ Add course", th_lessons:"Lessons",
+ users_list:"Users", th_name:"Name", th_email:"Email", th_role:"Role", th_points:"Points",
+ confirm_del_opp:"Delete this opportunity?", confirm_del_course:"Delete this course?", saved_word:"Saved", opp_saved:"Saved", course_saved:"Course saved",
+ teacher_h2:"Teacher panel", teacher_mycourses:"My courses", teacher_student_progress:"Student progress", no_students:"No registered students yet.",
+ teacher_add_lesson_h:"Add a class to the calendar", teacher_add_lesson_btn:"+ Add a lesson to your calendar", courses_word:"courses",
+ coord_h2:"Coordinator panel", coord_track:"Tracking for:", coord_grade_word:"Grade:", coord_points_word:"Points:", coord_streak_word:"Streak:", coord_days_word:"days",
+ coord_no_notes:"No notes yet.", coord_new_note:"New note", coord_note_ph:"e.g. showed progress in olympiad prep...", coord_add_note:"Add note",
+ coord_students_list:"Student list", coord_no_students:"No students to display.",
+ ai_title:"Ziyat AI assistant", ai_by_lesson:"Answering about the lesson:", ai_ask_platform:"Ask a question about learning or the platform",
+ ai_greeting:"Hi! I can help you understand the lesson material or suggest which opportunity to pick. What would you like to ask?",
+ ai_placeholder:"Ask something...", ai_quick_explain:"Explain more simply", ai_quick_example:"Give an example", ai_quick_check:"Check my understanding", ai_quick_summary:"Summarize the lesson",
+ modal_new_event:"New event", modal_add_opp:"Add opportunity", modal_edit_opp:"Edit opportunity", modal_add_course:"Add course", modal_edit_course:"Edit course",
+ form_direction:"Direction", form_grades_ex:"Grades (e.g. 9-11)", form_deadline:"Deadline", form_desc:"Description", form_save:"Save",
+ form_course_title:"Course title", form_emoji:"Emoji cover", form_lessons_raw:"Lessons (Title | YouTube ID | Description — one per line)", form_lessons_hint:"The YouTube ID is the part of the link after watch?v=", form_save_course:"Save course",
+ access_denied_h:"Access restricted", access_denied_p:"Your role doesn't have access to this section.",
+ pts_lesson:"+10 points for the lesson ✅", pts_quiz:"Quiz passed! +30 points and a certificate 🎓", profile_saved:"Profile saved",
+ footer_line1:"— an opportunities and personalized learning platform for Kazakhstani students.",
+ footer_line2:"A Future Minds Hub team project · Future Minds Hackathon 2026 · Social Impact track",
+ lb_pts:"pts", certif_word:"grade"
+}
+};
+function t(key){ const l=S.lang; return (TR[l]&&TR[l][key]) || TR.ru[key] || key; }
+const DIR_LABELS = {
+ STEM:{ru:"STEM",kz:"STEM",en:"STEM"},
+ "Бизнес":{ru:"Бизнес",kz:"Бизнес",en:"Business"},
+ "Олимпиады":{ru:"Олимпиады",kz:"Олимпиадалар",en:"Olympiads"},
+ "Творчество":{ru:"Творчество",kz:"Шығармашылық",en:"Creativity"},
+ "Языки":{ru:"Языки",kz:"Тілдер",en:"Languages"},
+ "Волонтёрство":{ru:"Волонтёрство",kz:"Волонтёрлік",en:"Volunteering"},
+ "Гранты":{ru:"Гранты",kz:"Гранттар",en:"Grants"}
+};
+function dirLabel(dir){ return (DIR_LABELS[dir] && DIR_LABELS[dir][S.lang]) || dir; }
+function L(obj,field){ const l=S.lang; if(l==="ru") return obj[field]; return obj[field+"_"+l] || obj[field]; }
+function LL(obj,field){ // for arrays of strings (lists)
+ const l=S.lang; if(l==="ru") return obj[field]; return obj[field+"_"+l] || obj[field];
+}
+
+/* ---------------------------- БАЗОВЫЕ ДАННЫЕ ------------------------- */
+const DIRS = ["STEM","Бизнес","Олимпиады","Творчество","Языки","Волонтёрство","Гранты"];
+const DIR_CLASS = {STEM:"pill-stem",Бизнес:"pill-biz",Олимпиады:"pill-olymp",Творчество:"pill-creative",Языки:"pill-lang",Волонтёрство:"pill-volunteer",Гранты:"pill-grant"};
+
+const DEFAULT_OPPS = [
+{id:"o1",dir:"STEM",grades:"9-11",deadline:"2026-10-15",
+ title:"Республиканская олимпиада по математике", title_kz:"Математикадан республикалық олимпиада", title_en:"National Mathematics Olympiad",
+ desc:"Ежегодная олимпиада для сильных учеников: алгебра, геометрия, комбинаторика. Победители получают льготы при поступлении в профильные вузы.",
+ desc_kz:"Күшті оқушыларға арналған жыл сайынғы олимпиада: алгебра, геометрия, комбинаторика. Жеңімпаздар бейінді ЖОО-ға түсуде жеңілдік алады.",
+ desc_en:"An annual olympiad for strong students: algebra, geometry, combinatorics. Winners get admission benefits at specialized universities."},
+{id:"o2",dir:"STEM",grades:"8-11",deadline:"2026-10-20",
+ title:"Республиканская олимпиада по информатике", title_kz:"Информатикадан республикалық олимпиада", title_en:"National Informatics Olympiad",
+ desc:"Соревнование по спортивному программированию: алгоритмы, структуры данных, олимпиадное решение задач на C++/Python.",
+ desc_kz:"Спорттық бағдарламалау бойынша жарыс: алгоритмдер, деректер құрылымы, C++/Python-да есептерді олимпиадалық шешу.",
+ desc_en:"A competitive-programming contest: algorithms, data structures, olympiad-style problem solving in C++/Python."},
+{id:"o3",dir:"STEM",grades:"7-12",deadline:"2026-11-05",
+ title:"NIS Zertteu — конкурс научных проектов", title_kz:"NIS Zertteu — ғылыми жобалар байқауы", title_en:"NIS Zertteu — Student Research Contest",
+ desc:"Республиканский конкурс ученических исследовательских проектов по естественным и точным наукам с публичной защитой перед экспертной комиссией.",
+ desc_kz:"Жаратылыстану және дәл ғылымдар бойынша оқушылардың зерттеу жобаларының республикалық байқауы, сарапшылар алдында ашық қорғаумен.",
+ desc_en:"A national contest of student research projects in natural and exact sciences, with a public defense before an expert panel."},
+{id:"o4",dir:"STEM",grades:"8-12",deadline:"2026-11-30",
+ title:"IT-Planet Kazakhstan", title_kz:"IT-Planet Kazakhstan", title_en:"IT-Planet Kazakhstan",
+ desc:"Международный чемпионат по программированию, мобильной разработке, кибербезопасности и AI-проектам для школьников и студентов.",
+ desc_kz:"Мектеп оқушылары мен студенттерге арналған бағдарламалау, мобильді әзірлеу, киберқауіпсіздік және AI-жобалар бойынша халықаралық чемпионат.",
+ desc_en:"An international championship in programming, mobile development, cybersecurity and AI projects for school and university students."},
+{id:"o5",dir:"STEM",grades:"7-10",deadline:"2026-10-01",
+ title:"FIRST LEGO League Kazakhstan", title_kz:"FIRST LEGO League Kazakhstan", title_en:"FIRST LEGO League Kazakhstan",
+ desc:"Командное робототехническое соревнование: конструирование, программирование и решение практической исследовательской задачи сезона.",
+ desc_kz:"Командалық робототехника жарысы: құрастыру, бағдарламалау және маусымның практикалық зерттеу тапсырмасын шешу.",
+ desc_en:"A team robotics competition: building, programming, and solving the season's practical research challenge."},
+{id:"o6",dir:"Олимпиады",grades:"7-11",deadline:"2026-09-25",
+ title:"«Дарын» — интеллектуальный марафон", title_kz:"«Дарын» — интеллектуалдық марафон", title_en:"“Daryn” Intellectual Marathon",
+ desc:"Многопрофильный конкурс для одарённых школьников: тесты по логике, точным и гуманитарным наукам в несколько туров.",
+ desc_kz:"Дарынды оқушыларға арналған көп бағытты байқау: логика, дәл және гуманитарлық ғылымдар бойынша бірнеше кезеңдегі тесттер.",
+ desc_en:"A multi-subject contest for gifted students: logic, exact-science and humanities tests over several rounds."},
+{id:"o7",dir:"STEM",grades:"9-12",deadline:"2026-12-10",
+ title:"Bilim Innovation Camp", title_kz:"Bilim Innovation Camp", title_en:"Bilim Innovation Camp",
+ desc:"Недельный интенсив-лагерь по проектированию инновационных решений с менторами из технологических компаний Казахстана.",
+ desc_kz:"Қазақстанның технологиялық компанияларының тәлімгерлерімен инновациялық шешімдерді жобалау бойынша апталық интенсив-лагерь.",
+ desc_en:"A week-long innovation bootcamp designing solutions with mentors from Kazakhstan's tech companies."},
+{id:"o8",dir:"STEM",grades:"10-12",deadline:"2026-11-15",
+ title:"Junior Data Science Cup", title_kz:"Junior Data Science Cup", title_en:"Junior Data Science Cup",
+ desc:"Соревнование по анализу данных и машинному обучению на реальных датасетах — от очистки данных до защиты модели.",
+ desc_kz:"Нақты деректер жиынтығында деректерді талдау және машиналық оқыту бойынша жарыс — деректерді тазалаудан модельді қорғауға дейін.",
+ desc_en:"A data-analysis and machine-learning competition on real datasets — from data cleaning to defending your model."},
+{id:"o9",dir:"Олимпиады",grades:"8-11",deadline:"2026-10-05",
+ title:"Городская олимпиада по химии (г. Астана)", title_kz:"Химиядан қалалық олимпиада (Астана қ.)", title_en:"City Chemistry Olympiad (Astana)",
+ desc:"Отборочный этап городского уровня: теоретический тур и практические задачи по органической и неорганической химии.",
+ desc_kz:"Қалалық деңгейдегі іріктеу кезеңі: органикалық және бейорганикалық химия бойынша теориялық және практикалық турлар.",
+ desc_en:"A city-level qualifying round: a theory round and practical problems in organic and inorganic chemistry."},
+{id:"o10",dir:"Творчество",grades:"7-12",deadline:"2026-09-30",
+ title:"Эссе-конкурс «Мой Казахстан 2050»", title_kz:"«Менің Қазақстаным 2050» эссе байқауы", title_en:"“My Kazakhstan 2050” Essay Contest",
+ desc:"Творческий конкурс сочинений о будущем страны — лучшие эссе публикуются и получают призовой фонд от партнёров.",
+ desc_kz:"Елдің болашағы туралы шығармашылық эссе байқауы — үздік эсселер жарияланады және серіктестерден сыйақы алады.",
+ desc_en:"A creative essay contest about the country's future — the best essays get published and win a prize fund from partners."},
+{id:"o11",dir:"Гранты",grades:"11-12",deadline:"2027-03-01",
+ title:"Грант «Серпін» для абитуриентов", title_kz:"Түлектерге арналған «Серпін» гранты", title_en:"“Serpin” Grant for Applicants",
+ desc:"Образовательный грант на обучение в региональных вузах для выпускников из малых городов и сельской местности.",
+ desc_kz:"Шағын қалалар мен ауылдық жерлердің түлектеріне арналған өңірлік ЖОО-да оқуға арналған білім беру гранты.",
+ desc_en:"An education grant for studying at regional universities, aimed at graduates from small towns and rural areas."},
+{id:"o12",dir:"STEM",grades:"7-12",deadline:"2026-08-25",
+ title:"Future Minds Hackathon — AI for Good", title_kz:"Future Minds Hackathon — AI for Good", title_en:"Future Minds Hackathon — AI for Good",
+ desc:"Хакатон решений на основе искусственного интеллекта для образования, экологии и общества. Финал очно в NIS IB, г. Астана.",
+ desc_kz:"Білім беру, экология және қоғам үшін жасанды интеллект негізіндегі шешімдер хакатоны. Финал NIS IB-де (Астана қ.) өтеді.",
+ desc_en:"A hackathon for AI-based solutions in education, ecology and society. The final is held in person at NIS IB, Astana."},
+{id:"o13",dir:"STEM",grades:"9-11",deadline:"2027-05-01",
+ title:"Летняя школа QazTech", title_kz:"QazTech жазғы мектебі", title_en:"QazTech Summer School",
+ desc:"Интенсивная летняя программа по инженерии и технологиям с практикой на реальном оборудовании и выездом на производство.",
+ desc_kz:"Нақты жабдықта тәжірибе өтетін және өндіріске бару кіретін инженерия мен технология бойынша қарқынды жазғы бағдарлама.",
+ desc_en:"An intensive summer program in engineering and technology with hands-on practice on real equipment and a plant visit."},
+{id:"o14",dir:"Олимпиады",grades:"7-11",deadline:"2026-10-10",
+ title:"Международный конкурс «Кенгуру» (математика)", title_kz:"Халықаралық «Кенгуру» байқауы (математика)", title_en:"International “Kangaroo” Contest (Mathematics)",
+ desc:"Массовый международный математический конкурс в игровом формате — задачи на логику без сложной теории.",
+ desc_kz:"Ойын форматындағы жаппай халықаралық математикалық байқау — күрделі теориясыз логикалық есептер.",
+ desc_en:"A large-scale international math contest in a game format — logic problems without heavy theory."},
+{id:"o15",dir:"Бизнес",grades:"9-12",deadline:"2026-11-20",
+ title:"Jastar Business — конкурс стартап-проектов", title_kz:"Jastar Business — стартап жобалар байқауы", title_en:"Jastar Business — Startup Pitch Contest",
+ desc:"Питч-конкурс бизнес-идей школьников: от бизнес-модели до защиты перед инвесторами и предпринимателями.",
+ desc_kz:"Оқушылардың бизнес-идеялары бойынша питч-байқауы: бизнес-модельден инвесторлар мен кәсіпкерлер алдында қорғауға дейін.",
+ desc_en:"A student business-idea pitch contest: from the business model to defending it before investors and entrepreneurs."},
+{id:"o16",dir:"Волонтёрство",grades:"7-12",deadline:"2026-09-15",
+ title:"Волонтёрская программа «Timeless»", title_kz:"«Timeless» волонтерлік бағдарламасы", title_en:"“Timeless” Volunteer Program",
+ desc:"Программа социального волонтёрства: помощь пожилым людям, экологические акции, менторство для младших школьников.",
+ desc_kz:"Әлеуметтік волонтерлік бағдарлама: қарттарға көмек, экологиялық акциялар, кіші сынып оқушыларына тәлімгерлік.",
+ desc_en:"A social volunteering program: helping the elderly, environmental campaigns, mentoring younger students."},
+{id:"o17",dir:"Языки",grades:"8-12",deadline:"2026-10-25",
+ title:"Конкурс ораторского искусства на английском", title_kz:"Ағылшын тілінде шешендік өнер байқауы", title_en:"English Public-Speaking Contest",
+ desc:"Дебаты и публичные выступления на английском языке перед жюри из носителей языка и преподавателей вузов.",
+ desc_kz:"Ана тілінде сөйлеушілер мен ЖОО оқытушыларынан құралған жюри алдында ағылшын тілінде дебаттар мен жария сөз сөйлеу.",
+ desc_en:"Debates and public speaking in English before a jury of native speakers and university lecturers."},
+{id:"o18",dir:"STEM",grades:"8-12",deadline:"2026-12-01",
+ title:"Zhas Galym — научная конференция школьников", title_kz:"Zhas Galym — оқушылардың ғылыми конференциясы", title_en:"Zhas Galym — Student Science Conference",
+ desc:"Республиканская конференция юных учёных с секциями по физике, биологии, IT и общественным наукам.",
+ desc_kz:"Физика, биология, IT және қоғамдық ғылымдар бойынша секциялары бар жас ғалымдардың республикалық конференциясы.",
+ desc_en:"A national conference for young scientists with tracks in physics, biology, IT and social sciences."},
+{id:"o19",dir:"Языки",grades:"9-12",deadline:"2026-11-10",
+ title:"Bilim Land IELTS Camp", title_kz:"Bilim Land IELTS Camp", title_en:"Bilim Land IELTS Camp",
+ desc:"Интенсивная подготовка к международному экзамену IELTS с пробным тестированием и разбором ошибок.",
+ desc_kz:"IELTS халықаралық емтиханына қарқынды дайындық, сынақ тестілеу және қателерді талдаумен.",
+ desc_en:"Intensive prep for the IELTS exam with mock tests and detailed error review."},
+{id:"o20",dir:"Бизнес",grades:"8-12",deadline:"2026-10-30",
+ title:"Astana Hub Junior — школа стартапов", title_kz:"Astana Hub Junior — стартап мектебі", title_en:"Astana Hub Junior — Startup School",
+ desc:"Образовательная программа от технопарка Astana Hub: основы предпринимательства, менторство и питч-сессии для подростков.",
+ desc_kz:"Astana Hub технопаркінен білім беру бағдарламасы: жасөспірімдерге кәсіпкерлік негіздері, тәлімгерлік және питч-сессиялар.",
+ desc_en:"An educational program from the Astana Hub tech park: entrepreneurship basics, mentoring and pitch sessions for teens."},
+{id:"o21",dir:"STEM",grades:"7-9",deadline:"2026-10-18",
+ title:"Robotics Cup Kazakhstan (юниоры)", title_kz:"Robotics Cup Kazakhstan (жасөспірімдер)", title_en:"Robotics Cup Kazakhstan (juniors)",
+ desc:"Соревнование по конструированию и программированию роботов для младшей возрастной категории — от сборки до автономной трассы.",
+ desc_kz:"Кіші жас санатына арналған роботтарды құрастыру және бағдарламалау жарысы — жинақтаудан автономды трассаға дейін.",
+ desc_en:"A robot-building and programming competition for younger students — from assembly to an autonomous track."},
+{id:"o22",dir:"Олимпиады",grades:"9-11",deadline:"2026-11-12",
+ title:"Республиканская олимпиада по физике", title_kz:"Физикадан республикалық олимпиада", title_en:"National Physics Olympiad",
+ desc:"Теоретический и экспериментальный туры по механике, электричеству и молекулярной физике для сильных учеников.",
+ desc_kz:"Күшті оқушыларға арналған механика, электр және молекулалық физика бойынша теориялық және эксперименттік турлар.",
+ desc_en:"Theoretical and experimental rounds in mechanics, electricity and molecular physics for strong students."},
+{id:"o23",dir:"Творчество",grades:"7-11",deadline:"2026-10-08",
+ title:"Республиканский конкурс школьных медиа", title_kz:"Мектеп медиасы бойынша республикалық байқау", title_en:"National School Media Contest",
+ desc:"Конкурс для школьных блогов, подкастов и коротких видео на социально значимые темы с обучением от медиаэкспертов.",
+ desc_kz:"Медиасарапшылардан оқыту бар, әлеуметтік маңызды тақырыптарға арналған мектеп блогтары, подкасттары мен қысқа видеолары байқауы.",
+ desc_en:"A contest for school blogs, podcasts and short videos on socially relevant topics, with training from media experts."},
+{id:"o24",dir:"Гранты",grades:"10-12",deadline:"2027-01-20",
+ title:"Стипендиальная программа «Болашақ» (школьный трек)", title_kz:"«Болашақ» стипендиялық бағдарламасы (мектеп трегі)", title_en:"“Bolashak” Scholarship Program (school track)",
+ desc:"Подготовительная программа для будущих претендентов на международную стипендию: языковая подготовка и портфолио.",
+ desc_kz:"Халықаралық стипендияға үміткерлерге арналған дайындық бағдарламасы: тілдік дайындық және портфолио.",
+ desc_en:"A prep track for future applicants to the international scholarship: language training and portfolio building."},
+{id:"o25",dir:"Волонтёрство",grades:"7-12",deadline:"2026-09-20",
+ title:"Экологическая акция «Таза Қазақстан. Жастар»", title_kz:"«Таза Қазақстан. Жастар» экологиялық акциясы", title_en:"“Taza Kazakhstan. Youth” Eco Campaign",
+ desc:"Республиканская сеть школьных экологических акций: раздельный сбор мусора, посадка деревьев, эко-уроки для младших классов.",
+ desc_kz:"Мектеп экологиялық акцияларының республикалық желісі: қоқысты сұрыптап жинау, ағаш отырғызу, кіші сыныптарға эко-сабақтар.",
+ desc_en:"A national network of school eco-campaigns: waste sorting, tree planting, eco-lessons for younger grades."},
+{id:"o26",dir:"STEM",grades:"9-12",deadline:"2026-12-05",
+ title:"AI Junior Challenge Kazakhstan", title_kz:"AI Junior Challenge Kazakhstan", title_en:"AI Junior Challenge Kazakhstan",
+ desc:"Проектный конкурс по применению искусственного интеллекта в образовании, медицине и экологии — с менторской поддержкой.",
+ desc_kz:"Білім беру, медицина және экологияда жасанды интеллектті қолдану бойынша жобалық байқау — тәлімгер қолдауымен.",
+ desc_en:"A project contest on applying AI in education, healthcare and ecology — with mentor support."},
+{id:"o27",dir:"Языки",grades:"7-10",deadline:"2026-10-14",
+ title:"Республиканский диктант по казахскому языку", title_kz:"Қазақ тілінен республикалық диктант", title_en:"National Kazakh-Language Dictation",
+ desc:"Ежегодная акция по проверке грамотности среди школьников с разбором типичных ошибок и призами для лучших участников.",
+ desc_kz:"Типтік қателерді талдаумен және үздік қатысушыларға сыйлықтармен өтетін оқушылар арасындағы сауаттылықты тексеру акциясы.",
+ desc_en:"An annual literacy-check event for students, with a review of common mistakes and prizes for top participants."},
+{id:"o28",dir:"Бизнес",grades:"10-12",deadline:"2026-11-25",
+ title:"Junior Achievement Kazakhstan — школьная компания",dir_note:"", title_kz:"Junior Achievement Kazakhstan — мектеп компаниясы", title_en:"Junior Achievement Kazakhstan — School Company",
+ desc:"Годовая программа, в которой команда школьников создаёт и запускает собственную мини-компанию под руководством ментора.",
+ desc_kz:"Оқушылар тобы тәлімгердің басшылығымен өз мини-компаниясын құрып, іске қосатын жылдық бағдарлама.",
+ desc_en:"A year-long program where a student team creates and runs their own mini-company under a mentor's guidance."},
+{id:"o29",dir:"Олимпиады",grades:"7-9",deadline:"2026-09-28",
+ title:"Городская олимпиада по биологии (юниоры)", title_kz:"Биологиядан қалалық олимпиада (жасөспірімдер)", title_en:"City Biology Olympiad (juniors)",
+ desc:"Отборочный этап для 7–9 классов: тесты по анатомии, ботанике и зоологии с практическим лабораторным заданием.",
+ desc_kz:"7–9 сыныптарға арналған іріктеу кезеңі: анатомия, ботаника және зоология бойынша тесттер, практикалық зертханалық тапсырма.",
+ desc_en:"A qualifying round for grades 7–9: anatomy, botany and zoology tests with a practical lab task."},
+{id:"o30",dir:"Гранты",grades:"11-12",deadline:"2027-02-15",
+ title:"Грантовая программа акимата для сельских выпускников", title_kz:"Ауыл түлектеріне арналған әкімдік грант бағдарламасы", title_en:"Regional Grant Program for Rural Graduates",
+ desc:"Целевые гранты на обучение для выпускников сельских школ региона с обязательством отработки по специальности.",
+ desc_kz:"Мамандық бойынша жұмыс істеу міндеттемесімен өңірдің ауыл мектебі түлектеріне мақсатты оқу гранттары.",
+ desc_en:"Targeted study grants for graduates of rural regional schools, with a work-placement commitment in their field."}
+];
+
+const DEFAULT_COURSES = [
+{id:"c1",title:"Математика: подготовка к ЕНТ",title_kz:"Математика: ҰБТ-ге дайындық",title_en:"Mathematics: UNT Exam Prep",subject:"STEM",cover:"∑",
+ desc:"Систематизируем алгебру и разбираем реальные задания формата ЕНТ — от уравнений до логарифмов и прогрессий.",
+ desc_kz:"Алгебраны жүйелейміз және ҰБТ форматындағы нақты тапсырмаларды талдаймыз — теңдеулерден логарифмдер мен прогрессияларға дейін.",
+ desc_en:"We systematize algebra and work through real UNT-format questions — from equations to logarithms and progressions.",
+ lessons:[
+  {id:"c1l1",title:"Вся алгебра с нуля: подготовка к ОГЭ",yt:"RRLJok67WXU",desc:"Базовые темы школьной алгебры и типовые приёмы решения уравнений.",
+   notes:["Линейные и квадратные уравнения: как приводить к стандартному виду.","Дискриминант D=b²−4ac и три случая числа корней.","Разложение на множители и вынесение общего множителя.","Свойства степеней и работа с одночленами/многочленами.","Типичные ошибки при переносе слагаемых через знак равенства."]},
+  {id:"c1l2",title:"Вся алгебра 7 класса за час",yt:"jnl7Az0BrSo",desc:"Скоростной разбор всех тем 7 класса с примерами.",
+   notes:["Формулы сокращённого умножения: квадрат суммы/разности, разность квадратов.","Линейная функция y=kx+b и построение графика.","Системы двух линейных уравнений: метод подстановки и сложения.","Свойства степени с натуральным показателем.","Разложение многочлена на множители через ФСУ."]},
+  {id:"c1l3",title:"Математика: онлайн-урок №1 (ЕНТ)",yt:"Lqm-gyh8j9w",desc:"Формат заданий ЕНТ по математике и стратегия их решения.",
+   notes:["Структура теста ЕНТ по математике и распределение баллов по темам.","Логарифмы: log_a(b), свойства логарифма произведения/частного/степени.","Арифметическая и геометрическая прогрессии — формулы n-го члена и суммы.","Производная простых функций и её геометрический смысл (угол наклона касательной).","Стратегия тайм-менеджмента на экзамене: с чего начинать."]}
+ ],
+ quiz:[
+  {q:"Решите уравнение 2x²−8=0. Чему равны корни?",opts:["x=±2","x=±4","x=2 только","x=±1"],a:0},
+  {q:"Какова область определения функции y=√(x−3)/(x−5)?",opts:["x≥3, x≠5","x>5","x≤3","x — любое"],a:0},
+  {q:"Чему равен log₂32?",opts:["4","5","6","16"],a:1},
+  {q:"Сумма первых 10 членов арифметической прогрессии a₁=2, d=3?",opts:["135","155","165","145"],a:1},
+  {q:"Производная f(x)=3x²−5x+1 в точке x=2 равна:",opts:["5","6","7","8"],a:2}
+ ]},
+{id:"c2",title:"Физика: механика и энергия",title_kz:"Физика: механика және энергия",title_en:"Physics: Mechanics and Energy",subject:"STEM",cover:"⚛",
+ desc:"Динамика, законы Ньютона, работа и энергия — с разбором задач уровня ЕНТ.",
+ desc_kz:"Динамика, Ньютон заңдары, жұмыс және энергия — ҰБТ деңгейіндегі есептерді талдаумен.",
+ desc_en:"Dynamics, Newton's laws, work and energy — with UNT-level problem solving.",
+ lessons:[
+  {id:"c2l1",title:"Динамика с нуля за 1 час",yt:"e4oSEAMS4eM",desc:"Законы Ньютона и основы динамики для 9–11 класса.",
+   notes:["Первый закон Ньютона: тело сохраняет покой или равномерное движение без внешних сил.","Второй закон: F=ma, ускорение пропорционально силе и обратно пропорционально массе.","Третий закон: сила действия равна силе противодействия.","Сила трения, сила тяжести и сила реакции опоры — как их находить в задачах.","Алгоритм решения задач на динамику: рисуем силы, пишем 2-й закон по осям."]},
+  {id:"c2l2",title:"Физика: работа, мощность, энергия (ЕНТ)",yt:"LUpt9l8w2Vw",desc:"Разбор заданий на энергию и мощность в формате ЕНТ.",
+   notes:["Работа силы A=F·s·cosα, единица измерения — Джоуль.","Мощность P=A/t=F·v, единица измерения — Ватт.","Кинетическая энергия Ek=mv²/2 и потенциальная Ep=mgh.","Закон сохранения механической энергии в отсутствие трения.","Типичные задачи ЕНТ на КПД механизмов и наклонную плоскость."]},
+  {id:"c2l3",title:"Что такое механика — Физика 10 класс",yt:"54Lb6ie1acM",desc:"Введение в раздел механики школьного курса физики.",
+   notes:["Механика делится на кинематику, динамику и статику.","Кинематика описывает движение без причин (путь, скорость, ускорение).","Динамика изучает причины движения — силы и законы Ньютона.","Статика — условия равновесия тел.","Системы отсчёта и относительность движения."]}
+ ],
+ quiz:[
+  {q:"Тело брошено вверх со скоростью 20 м/с (g=10 м/с²). Через сколько секунд оно достигнет максимальной высоты?",opts:["1 с","2 с","4 с","0.5 с"],a:1},
+  {q:"Второй закон Ньютона выражается формулой:",opts:["F=ma","F=mv","E=mc²","p=mv"],a:0},
+  {q:"Единица измерения мощности в СИ:",opts:["Джоуль","Ньютон","Ватт","Паскаль"],a:2},
+  {q:"Кинетическая энергия тела массой 2 кг при скорости 5 м/с равна:",opts:["10 Дж","25 Дж","50 Дж","5 Дж"],a:1},
+  {q:"По закону Бойля-Мариотта при увеличении объёма газа его давление (T=const):",opts:["растёт","уменьшается","не меняется","сначала растёт, потом падает"],a:1}
+ ]},
+{id:"c3",title:"Python с нуля: программирование",title_kz:"Python нөлден: бағдарламалау",title_en:"Python from Scratch: Programming",subject:"STEM",cover:"⌨",
+ desc:"Первые шаги в программировании: переменные, циклы, структуры данных на языке Python.",
+ desc_kz:"Бағдарламалаудағы алғашқы қадамдар: айнымалылар, циклдар, Python тіліндегі деректер құрылымы.",
+ desc_en:"First steps in programming: variables, loops and data structures in Python.",
+ lessons:[
+  {id:"c3l1",title:"Python для начинающих. Урок 1: Hello world и переменные",yt:"cKRRysbQZsM",desc:"Первая программа и работа с переменными.",
+   notes:["print(\"Hello, world!\") — первая программа на Python.","Переменная создаётся присваиванием: x = 5, без объявления типа.","Типы данных: int, float, str, bool.","Операция ввода: input() всегда возвращает строку.","Комментарии в Python начинаются с символа #."]},
+  {id:"c3l2",title:"Python для начинающих. Что такое Python?",yt:"xnL7WVw2e1A",desc:"Возможности языка и сферы применения.",
+   notes:["Python — интерпретируемый высокоуровневый язык программирования.","Применяется в веб-разработке, анализе данных, машинном обучении, автоматизации.","Синтаксис Python ориентирован на читаемость — используются отступы вместо скобок.","Популярные библиотеки: NumPy, Pandas, Django, TensorFlow.","Python поддерживает объектно-ориентированное и процедурное программирование."]},
+  {id:"c3l3",title:"Программирование для детей — Python, урок 1",yt:"ZyHlVryL8Ac",desc:"Дружелюбное введение в синтаксис Python для школьников.",
+   notes:["Как установить Python и запустить первый файл .py.","Базовые операторы: +, -, *, /, // (целочисленное деление), % (остаток).","Условный оператор if / elif / else.","Цикл for i in range(n) для повторения действий.","Списки list — упорядоченная изменяемая коллекция элементов."]}
+ ],
+ quiz:[
+  {q:"Что выведет print(3 // 2)?",opts:["1.5","1","2","0"],a:1},
+  {q:"Как объявить пустой список в Python?",opts:["list()","{}","[]","()"],a:2},
+  {q:"Какая функция возвращает длину строки?",opts:["length()","len()","size()","count()"],a:1},
+  {q:"Что делает for i in range(5)?",opts:["перебирает числа от 1 до 5","перебирает числа от 0 до 4","бесконечный цикл","перебирает от 5 до 0"],a:1},
+  {q:"Как называется структура данных «ключ → значение» в Python?",opts:["список","кортеж","словарь","множество"],a:2}
+ ]},
+{id:"c4",title:"Химия: органическая химия с нуля",title_kz:"Химия: органикалық химия нөлден",title_en:"Chemistry: Organic Chemistry from Scratch",subject:"STEM",cover:"🧪",
+ desc:"Углеводороды, функциональные группы и типы реакций — основа органической химии для ЕНТ.",
+ desc_kz:"Көмірсутектер, функционалды топтар және реакция түрлері — ҰБТ-ге арналған органикалық химия негіздері.",
+ desc_en:"Hydrocarbons, functional groups and reaction types — the basics of organic chemistry for the UNT.",
+ lessons:[
+  {id:"c4l1",title:"Химия с нуля: введение, начальные понятия",yt:"X4SPj4_HxcA",desc:"Базовые понятия и язык химии перед переходом к органике.",
+   notes:["Атом, молекула, химический элемент — базовые определения.","Валентность и составление формул простых веществ.","Химическая связь: ковалентная, ионная, металлическая.","Периодический закон и структура таблицы Менделеева.","Отличие физических и химических явлений."]},
+  {id:"c4l2",title:"Основы органической химии, часть 1",yt:"XoH89Jaza0g",desc:"Гомологи, изомеры и классификация углеводородов.",
+   notes:["Гомологи — вещества одного класса, отличающиеся на группу CH₂.","Изомеры имеют одинаковую формулу, но разное строение (структурная изомерия).","Классификация углеводородов: алканы, алкены, алкины, арены.","Номенклатура IUPAC для простых органических соединений.","Валентность углерода в органических соединениях всегда равна 4."]},
+  {id:"c4l3",title:"Основы органической химии — полный гайд",yt:"YAscGP3tYDI",desc:"Систематизация тем органики для подготовки к экзамену.",
+   notes:["Общие формулы: алканы CnH2n+2, алкены CnH2n, алкины CnH2n−2.","Реакции присоединения характерны для веществ с кратными связями.","Функциональные группы: -OH (спирты), -COOH (кислоты), -NH2 (амины).","Реакция этерификации: кислота + спирт → сложный эфир + вода.","Полимеризация — образование полимеров из мономеров с кратной связью."]}
+ ],
+ quiz:[
+  {q:"Общая формула алканов:",opts:["CnH2n","CnH2n+2","CnH2n−2","CnHn"],a:1},
+  {q:"Какая связь между атомами углерода в этене (этилене)?",opts:["одинарная","двойная","тройная","ионная"],a:1},
+  {q:"Изомеры — это вещества, которые:",opts:["имеют одинаковую формулу, но разное строение","являются разными агрегатными состояниями одного вещества","имеют одинаковое строение","не встречаются в органике"],a:0},
+  {q:"Функциональная группа спиртов:",opts:["-COOH","-OH","-NH₂","-CHO"],a:1},
+  {q:"Для алкенов наиболее характерны реакции:",opts:["замещения","присоединения","разложения","обмена"],a:1}
+ ]},
+{id:"c5",title:"История Казахстана: подготовка к ЕНТ",title_kz:"Қазақстан тарихы: ҰБТ-ге дайындық",title_en:"History of Kazakhstan: UNT Exam Prep",subject:"Языки",cover:"🏛",
+ desc:"От тюркских каганатов до образования Казахского ханства и современности.",
+ desc_kz:"Түркі қағанаттарынан бастап Қазақ хандығының құрылуы мен қазіргі заманға дейін.",
+ desc_en:"From the Turkic khaganates to the founding of the Kazakh Khanate and modern times.",
+ lessons:[
+  {id:"c5l1",title:"История Казахстана, 6 класс — вводный урок",yt:"Xj74a9Kq1nk",desc:"Периодизация истории Казахстана и ключевые источники.",
+   notes:["История Казахстана делится на древность, средневековье, новое и новейшее время.","Основные источники: археологические находки, письменные источники соседних цивилизаций.","Территория Казахстана — часть Великой степи, зоны кочевых цивилизаций.","Важность периодизации для систематизации материала к экзамену."]},
+  {id:"c5l2",title:"История Казахстана: Средневековье (ЕНТ)",yt:"1MtEHZ6_rlo",desc:"Государства раннего и позднего средневековья на территории Казахстана.",
+   notes:["Тюркский каганат (552–603 гг.) — первое крупное государство тюрков.","Западно-Тюркский и Восточно-Тюркский каганаты после распада.","Караханидское государство и распространение ислама в X веке.","Государство Кимаков и Кыпчакское ханство в степи.","Монгольское нашествие XIII века изменило политическую карту региона."]},
+  {id:"c5l3",title:"Все каганаты для ЕНТ 2026",yt:"rEg6jBHthH8",desc:"Систематизация тюркских каганатов — даты, правители, особенности.",
+   notes:["Тюркский каганат образован в 552 году, основатель — Бумын-каган.","В 603 году каганат распался на Западный и Восточный.","Тюргешский каганат (704–756) контролировал торговлю на Шёлковом пути.","Карлукский каганат (756–940) сменил тюргешей в Семиречье.","Кимакский каганат (IX–XI вв.) занимал территорию Прииртышья."]}
+ ],
+ quiz:[
+  {q:"В каком веке образовалось Казахское ханство?",opts:["XIII век","XIV век","XV век","XVI век"],a:2},
+  {q:"Кто были первыми ханами Казахского ханства?",opts:["Абылай и Кенесары","Керей и Жанибек","Тауке и Абулхаир","Есим и Тахир"],a:1},
+  {q:"Какой каганат существовал на территории Казахстана в раннем средневековье?",opts:["Тюркский каганат","Хазарский каганат","Аварский каганат","Болгарский каганат"],a:0},
+  {q:"Когда была принята Декларация о независимости Республики Казахстан?",opts:["25 октября 1990","16 декабря 1991","1 декабря 1991","10 декабря 1991"],a:1},
+  {q:"Что из перечисленного связано с массовым голодом 1930-х годов в Казахстане?",opts:["Великий Жут","Целина","Ашаршылык","И «Великий Жут», и «Ашаршылык» — оба термина используются"],a:3}
+ ]},
+{id:"c6",title:"Английский язык: IELTS Speaking",title_kz:"Ағылшын тілі: IELTS Speaking",title_en:"English: IELTS Speaking",subject:"Языки",cover:"A",
+ desc:"Структура устной части IELTS и практические приёмы для уверенного ответа.",
+ desc_kz:"IELTS ауызша бөлімінің құрылымы және сенімді жауап беруге арналған тәжірибелік әдістер.",
+ desc_en:"The structure of the IELTS speaking section and practical techniques for confident answers.",
+ lessons:[
+  {id:"c6l1",title:"Подготовка к IELTS самостоятельно — урок 1",yt:"T7iB9fdVHNM",desc:"Формат экзамена и стратегия самостоятельной подготовки.",
+   notes:["IELTS состоит из 4 частей: Listening, Reading, Writing, Speaking.","Академический и общий модуль отличаются заданиями Writing и Reading.","Шкала оценки IELTS — от 1 до 9 баллов (band score).","Самостоятельная подготовка требует ежедневной практики всех 4 навыков.","Полезные ресурсы: Cambridge IELTS books, официальные пробные тесты."]},
+  {id:"c6l2",title:"Подготовка к IELTS Speaking",yt:"b6VhczK45eg",desc:"Разбор частей Speaking и типичных ошибок.",
+   notes:["Speaking состоит из 3 частей: интервью, монолог по карточке, дискуссия.","Part 2 (cue card) — 1 минута на подготовку, 1-2 минуты монолога.","Оценка идёт по 4 критериям: беглость, словарный запас, грамматика, произношение.","Linking words (however, moreover, in addition) повышают оценку за связность.","Частая ошибка — слишком короткие ответы без развёрнутых примеров."]}
+ ],
+ quiz:[
+  {q:"Сколько частей включает раздел Speaking в IELTS?",opts:["2","3","4","1"],a:1},
+  {q:"Максимальный балл по шкале IELTS:",opts:["10","9","100","8.5"],a:1},
+  {q:"Что оценивается в Part 2 (Speaking)?",opts:["диалог с экзаменатором","монолог по карточке (cue card)","письменное эссе","аудирование"],a:1},
+  {q:"Какой формат имеет IELTS Writing Task 1 (Academic)?",opts:["эссе-рассуждение","письмо другу","описание графика/диаграммы","пересказ текста"],a:2},
+  {q:"Linking words в устной и письменной речи используются для:",opts:["увеличения объёма текста","связности и логики изложения","повышения громкости","запоминания слов"],a:1}
+ ]},
+{id:"c7",title:"Финансовая грамотность и бизнес",title_kz:"Қаржылық сауаттылық және бизнес",title_en:"Financial Literacy and Business",subject:"Бизнес",cover:"₸",
+ desc:"Личные финансы, бюджет и основы предпринимательского мышления для подростков.",
+ desc_kz:"Жеке қаржы, бюджет және жасөспірімдерге арналған кәсіпкерлік ойлау негіздері.",
+ desc_en:"Personal finance, budgeting and the basics of entrepreneurial thinking for teens.",
+ lessons:[
+  {id:"c7l1",title:"Основы финансовой грамотности. Урок 1",yt:"E79VN3NzSlU",desc:"Базовые понятия личных финансов.",
+   notes:["Актив — то, что приносит доход или растёт в цене; пассив — наоборот, требует расходов.","Бюджет — план доходов и расходов на период (месяц, год).","Правило 50/30/20: 50% на нужды, 30% на желания, 20% на сбережения.","Финансовая подушка безопасности — резерв на 3-6 месяцев расходов.","Разница между сбережением и инвестированием."]},
+  {id:"c7l2",title:"Как устроен мир денег? Урок 1",yt:"0MRATvTlwPI",desc:"Функции денег и основы финансовой системы.",
+   notes:["Деньги выполняют функции: мера стоимости, средство обмена, средство накопления.","Инфляция — рост цен и снижение покупательной способности денег со временем.","Банковская система: как банки зарабатывают на разнице ставок по вкладам и кредитам.","Дебетовая карта — доступ к своим деньгам, кредитная — к заёмным.","Национальный банк регулирует денежную массу и ключевую ставку."]},
+  {id:"c7l3",title:"FinIQteens — выпуск 1",yt:"mtU8UYBUgOA",desc:"Финансовые цели и планирование для подростков.",
+   notes:["SMART-цели в финансах: конкретные, измеримые, достижимые, сроки.","Краткосрочные и долгосрочные финансовые цели различаются горизонтом планирования.","Диверсификация — распределение вложений между разными активами для снижения риска.","Первый бюджет подростка: карманные деньги, подработка, накопления на цель.","Осознанное потребление против импульсивных покупок."]}
+ ],
+ quiz:[
+  {q:"Что такое актив в личных финансах?",opts:["то, что приносит доход или имеет ценность","любые расходы","долг перед банком","налог"],a:0},
+  {q:"Инфляция — это:",opts:["снижение цен","рост цен со временем","рост зарплат","стабильность курса валют"],a:1},
+  {q:"Диверсификация вложений — это:",opts:["вложение всех денег в один актив","распределение вложений для снижения риска","отказ от инвестиций","хранение денег наличными"],a:1},
+  {q:"Главное отличие дебетовой карты от кредитной:",opts:["дебетовая — свои деньги, кредитная — заёмные","дебетовая работает только за границей","кредитная не требует возврата денег","разницы нет"],a:0},
+  {q:"Бюджет — это:",opts:["сумма на счету","план доходов и расходов на период","кредитный лимит","налоговая ставка"],a:1}
+ ]},
+{id:"c8",title:"Биология: основы цитологии",title_kz:"Биология: цитология негіздері",title_en:"Biology: Basics of Cytology",subject:"STEM",cover:"🧬",
+ desc:"Строение клетки, клеточная теория и различия про- и эукариот.",
+ desc_kz:"Жасуша құрылысы, жасушалық теория және про- және эукариоттардың айырмашылығы.",
+ desc_en:"Cell structure, cell theory, and the differences between prokaryotes and eukaryotes.",
+ lessons:[
+  {id:"c8l1",title:"Цитология — наука о клетке. Клеточная теория",yt:"lAkSMuY-3_k",desc:"Основные положения клеточной теории.",
+   notes:["Клеточная теория: клетка — элементарная единица строения и жизнедеятельности всех организмов.","Все клетки происходят от других клеток путём деления.","Клетки разных организмов сходны по химическому составу и строению.","Авторы теории (XIX век) — Шлейден и Шванн, дополнил Вирхов."]},
+  {id:"c8l2",title:"Строение клетки. Прокариотическая клетка",yt:"g8cExtV77f4",desc:"Особенности организации прокариотических клеток.",
+   notes:["Прокариоты (бактерии) не имеют оформленного ядра — ДНК находится в цитоплазме (нуклеоид).","У прокариот отсутствуют мембранные органоиды (митохондрии, ЭПС, аппарат Гольджи).","Клеточная стенка прокариот состоит из муреина (у бактерий).","Рибосомы у прокариот есть, но они мельче, чем у эукариот."]},
+  {id:"c8l3",title:"Строение клетки. Эукариотическая клетка",yt:"7Zv5V_jiv_k",desc:"Органоиды эукариотической клетки и их функции.",
+   notes:["Ядро хранит наследственную информацию (ДНК) и окружено ядерной оболочкой.","Митохондрии — «энергетические станции» клетки, синтезируют АТФ.","Эндоплазматическая сеть (ЭПС) участвует в синтезе белков и липидов.","Аппарат Гольджи модифицирует и упаковывает белки для транспортировки.","Клеточная мембрана регулирует обмен веществ между клеткой и средой."]}
+ ],
+ quiz:[
+  {q:"Основная функция митохондрий:",opts:["синтез белка","выработка энергии (АТФ)","хранение ДНК","фотосинтез"],a:1},
+  {q:"Главное отличие прокариотической клетки от эукариотической:",opts:["отсутствие оформленного ядра","отсутствие мембраны","отсутствие рибосом","отсутствие цитоплазмы"],a:0},
+  {q:"Авторы клеточной теории (XIX век):",opts:["Дарвин и Мендель","Шлейден и Шванн","Уотсон и Крик","Пастер и Кох"],a:1},
+  {q:"Функция клеточной мембраны:",opts:["синтез АТФ","регуляция обмена веществ с окружающей средой","хранение наследственной информации","фотосинтез"],a:1},
+  {q:"Где хранится наследственная информация клетки?",opts:["в митохондриях","в рибосомах","в ядре (ДНК)","в цитоплазме"],a:2}
+ ]},
+{id:"c9",title:"Олимпиадная информатика: алгоритмы",title_kz:"Олимпиадалық информатика: алгоритмдер",title_en:"Olympiad Informatics: Algorithms",subject:"STEM",cover:"⌥",
+ desc:"Базовые алгоритмические приёмы для олимпиад по программированию: перебор, сортировки, жадные алгоритмы.",
+ desc_kz:"Бағдарламалау олимпиадаларына арналған негізгі алгоритмдік әдістер: толық іздеу, сұрыптау, ашкөз алгоритмдер.",
+ desc_en:"Core algorithmic techniques for programming olympiads: brute force, sorting, greedy algorithms.",
+ lessons:[
+  {id:"c9l1",title:"Разбор задач A и B — школьный этап ВсОШ по информатике",yt:"8hly31xKli0",desc:"Разбор лёгких задач школьного этапа с объяснением подхода.",
+   notes:["Сложность алгоритма записывается через O-нотацию (например, O(n), O(n²)).","Перебор (brute force) подходит для задач с малыми ограничениями.","Важно сначала прочитать ограничения по времени и памяти, потом писать код.","Разбор входных/выходных данных — частая причина Wrong Answer."]},
+  {id:"c9l2",title:"Сортировки за 15 минут: пузырьком, выбором, слиянием",yt:"kPRA0W1kECg",desc:"Основные алгоритмы сортировки и их сложность.",
+   notes:["Сортировка пузырьком имеет сложность O(n²), проста, но медленна на больших данных.","Сортировка слиянием (merge sort) — O(n log n), использует принцип «разделяй и властвуй».","Быстрая сортировка (quick sort) в среднем случае тоже O(n log n).","Встроенная функция sort() в языках программирования обычно уже оптимизирована."]}
+ ],
+ quiz:[
+  {q:"Какова временная сложность бинарного поиска в отсортированном массиве?",opts:["O(n)","O(log n)","O(n²)","O(1)"],a:1},
+  {q:"Какой алгоритм сортировки использует принцип «разделяй и властвуй»?",opts:["Сортировка пузырьком","Сортировка вставками","Сортировка слиянием","Сортировка подсчётом"],a:2},
+  {q:"Жадный алгоритм на каждом шаге выбирает:",opts:["случайный вариант","локально оптимальный вариант","самый сложный вариант","вариант с перебором всех состояний"],a:1},
+  {q:"Что из перечисленного НЕ является структурой данных?",opts:["стек","очередь","рекурсия","массив"],a:2},
+  {q:"Сложность полного перебора всех подмножеств множества из n элементов:",opts:["O(n)","O(n²)","O(2ⁿ)","O(log n)"],a:2}
+ ]},
+{id:"c10",title:"Дебаты и публичные выступления",title_kz:"Дебаттар және жария сөйлеу",title_en:"Debate and Public Speaking",subject:"Творчество",cover:"🎤",
+ desc:"Структура аргумента, риторические приёмы и уверенное выступление перед аудиторией — на примерах школьных дебатов.",
+ desc_kz:"Дәлел құрылымы, риторикалық тәсілдер және аудитория алдында сенімді сөйлеу — мектеп дебаттарының мысалында.",
+ desc_en:"Argument structure, rhetorical techniques and confident public speaking — using school-debate examples.",
+ lessons:[
+  {id:"c10l1",title:"Структура аргумента: тезис, обоснование, пример",yt:"9RhCwUyLj9k",desc:"Как строить убедительный аргумент по формуле ПОПС.",
+   notes:["Формула аргумента: позиция → обоснование → пример → следствие (ПОПС).","Тезис должен быть чётким и однозначным утверждением.","Пример делает аргумент конкретным и запоминающимся.","Контраргументы стоит предугадывать заранее и готовить ответ."]},
+  {id:"c10l2",title:"Как побороть страх публичных выступлений",yt:"9w2Vw3Yl0Ss",desc:"Практические техники управления волнением перед аудиторией.",
+   notes:["Дыхательные техники помогают снизить уровень стресса перед выступлением.","Зрительный контакт с аудиторией повышает доверие к оратору.","Репетиция вслух снижает количество слов-паразитов.","Пауза — мощный риторический инструмент, а не признак растерянности."]}
+ ],
+ quiz:[
+  {q:"Что означает буква «О» в формуле аргумента ПОПС?",opts:["Ответ","Обоснование","Ошибка","Опровержение"],a:1},
+  {q:"Что из перечисленного НЕ помогает справиться с волнением перед выступлением?",opts:["дыхательные техники","репетиция вслух","избегание зрительного контакта","пауза перед ответом"],a:2},
+  {q:"Контраргумент — это:",opts:["довод в защиту своей позиции","довод, который может привести оппонент","способ закончить выступление","часть заключения"],a:1},
+  {q:"Какова роль примера в аргументе?",opts:["заменяет тезис","делает аргумент конкретным и понятным","не имеет значения","используется только в конце"],a:1},
+  {q:"Что стоит делать при подготовке к дебатам в первую очередь?",opts:["выучить речь наизусть","изучить оба возможных лагеря вопроса","подготовить только шутки","игнорировать регламент"],a:1}
+ ]}
+];
+
+const SHOP_ITEMS = [
+ {id:"s1",name:"Титул «Чемпион STEM»",name_kz:"«STEM чемпионы» атағы",name_en:"“STEM Champion” title",cost:120,icon:"🏆"},
+ {id:"s2",name:"Титул «Ночная сова»",name_kz:"«Түнгі үкі» атағы",name_en:"“Night Owl” title",cost:80,icon:"🦉"},
+ {id:"s3",name:"Рамка аватара «Огонь стрика»",name_kz:"«Streak оты» аватар жиегі",name_en:"“Streak Flame” avatar frame",cost:150,icon:"🔥"},
+ {id:"s4",name:"Титул «Полиглот»",name_kz:"«Полиглот» атағы",name_en:"“Polyglot” title",cost:100,icon:"🌍"},
+ {id:"s5",name:"Тема оформления «Ночь Astana»",name_kz:"«Astana түні» безендіру тақырыбы",name_en:"“Astana Night” theme",cost:60,icon:"🌙"},
+ {id:"s6",name:"Титул «Молодой учёный»",name_kz:"«Жас ғалым» атағы",name_en:"“Young Scientist” title",cost:200,icon:"🔬"}
+];
+
+const CAL_COLORS = ["#699ACD","#E4B795","#2F679F","#3E8E5A","#C0503E","#B8863B","#8E6FC6"];
+
+/* ---------------------------- ХРАНИЛИЩЕ ------------------------------ */
+const DB_KEY="ziyat_db_v1";
+function seedDB(){
+ return {
+  users:[
+   {id:"u_admin",name:"Администратор Ziyat",email:"admin@ziyat.kz",password:"Admin2026!",role:"admin",grade:null,interests:[],goals:"",points:0,streak:0,lastLogin:null,favorites:[],applied:[],progress:{},purchased:[]},
+   {id:"u_teacher",name:"Айгерим Смагулова (учитель)",email:"teacher@ziyat.kz",password:"Teacher2026!",role:"teacher",grade:null,interests:[],goals:"",points:0,streak:0,lastLogin:null,favorites:[],applied:[],progress:{},purchased:[]},
+   {id:"u_coord",name:"Данияр Ахметов (координатор)",email:"coordinator@ziyat.kz",password:"Coord2026!",role:"coordinator",grade:null,interests:[],goals:"",points:0,streak:0,lastLogin:null,favorites:[],applied:[],progress:{},purchased:[]},
+   {id:"u_demo",name:"Демо Ученик",email:"demo@ziyat.kz",password:"Demo2026!",role:"student",grade:"10",interests:["STEM","Языки"],goals:"Подготовка к ЕНТ и поступление в вуз",points:45,streak:2,lastLogin:todayISO(),favorites:["o1","o4"],applied:["o6"],progress:{c1:{done:["c1l1"],quizScore:null}},purchased:[]}
+  ],
+  opportunities:DEFAULT_OPPS.slice(),
+  courses:DEFAULT_COURSES.slice(),
+  calendarEvents:{},
+  coordinatorNotes:{},
+  settings:{lang:"ru",theme:"light",fs:1,telegram:false}
+ };
+}
+function loadDB(){
+ try{
+  const raw=localStorage.getItem(DB_KEY);
+  if(!raw) { const db=seedDB(); localStorage.setItem(DB_KEY,JSON.stringify(db)); return db; }
+  return JSON.parse(raw);
+ }catch(e){ const db=seedDB(); return db; }
+}
+function saveDB(){ try{ localStorage.setItem(DB_KEY,JSON.stringify(DB)); }catch(e){ console.warn("Хранилище недоступно",e); } }
+let DB = loadDB();
+
+function todayISO(){ return new Date().toISOString().slice(0,10); }
+function daysUntil(dateStr){ const d=new Date(dateStr+"T00:00:00"); const now=new Date(); now.setHours(0,0,0,0); return Math.round((d-now)/86400000); }
+function fmtDate(dateStr){ const d=new Date(dateStr+"T00:00:00"); return d.toLocaleDateString("ru-RU",{day:"2-digit",month:"long",year:"numeric"}); }
+function uid(p){ return p+"_"+Math.random().toString(36).slice(2,9); }
+function currentUser(){ return DB.users.find(u=>u.id===S.userId) || null; }
+function toast(msg){ const el=document.createElement("div"); el.className="toast"; el.textContent=msg; document.body.appendChild(el); setTimeout(()=>el.remove(),2600); }
+
+/* ---------------------------- СОСТОЯНИЕ ------------------------------ */
+let S = {
+ route:"home", params:{},
+ userId: localStorage.getItem("ziyat_session") || null,
+ lang: DB.settings.lang || "ru",
+ filterDir:"", filterGrade:"", filterSort:"deadline",
+ courseTab:{}, // courseId -> current lesson id
+ aiOpen:false, aiChats:{}, // key: courseId or 'general' -> [{role,text}]
+ adminTab:"opps", calMonth:new Date().getMonth(), calYear:new Date().getFullYear(),
+ quizAnswers:{}, quizResult:null,
+ editingOpp:null, editingCourse:null,
+ modal:null
+};
+document.documentElement.setAttribute("data-theme", DB.settings.theme||"light");
+document.documentElement.style.setProperty("--fs", DB.settings.fs||1);
+
+function nav(route, params){ S.route=route; S.params=params||{}; S.modal=null; window.scrollTo(0,0); render(); }
+
+/* ---------------------------- АУТЕНТИФИКАЦИЯ -------------------------- */
+function doRegister(name,email,password,confirm){
+ email=email.trim().toLowerCase();
+ if(!name||!email||!password) return t("err_fill");
+ if(password.length<6) return t("err_pwlen");
+ if(password!==confirm) return t("err_pwmatch");
+ if(DB.users.some(u=>u.email===email)) return t("err_exists");
+ const u={id:uid("u"),name,email,password,role:"student",grade:null,interests:[],goals:"",points:10,streak:1,lastLogin:todayISO(),favorites:[],applied:[],progress:{},purchased:[]};
+ DB.users.push(u); saveDB();
+ setSession(u.id);
+ nav("profile-setup");
+ return null;
+}
+function doLogin(email,password){
+ email=email.trim().toLowerCase();
+ const u=DB.users.find(x=>x.email===email && x.password===password);
+ if(!u) return t("err_login");
+ applyStreak(u);
+ setSession(u.id);
+ nav(u.role==="student" && !u.grade ? "profile-setup" : (u.role==="student" ? "dashboard" : u.role));
+ return null;
+}
+function oauthDemo(provider){
+ const email=("demo."+provider+"@ziyat.kz").toLowerCase();
+ let u=DB.users.find(x=>x.email===email);
+ if(!u){ u={id:uid("u"),name:provider==="google"?"Гость Google":"Гость Apple ID",email,password:uid("pw"),role:"student",grade:null,interests:[],goals:"",points:10,streak:1,lastLogin:todayISO(),favorites:[],applied:[],progress:{},purchased:[]}; DB.users.push(u); saveDB(); }
+ applyStreak(u); setSession(u.id);
+ toast((provider==="google"?"Google":"Apple ID")+": демо-вход выполнен");
+ nav(u.grade?"dashboard":"profile-setup");
+}
+function applyStreak(u){
+ const today=todayISO();
+ if(u.lastLogin===today){ /* уже засчитан сегодня */ }
+ else{
+  const y=new Date(); y.setDate(y.getDate()-1); const yISO=y.toISOString().slice(0,10);
+  if(u.lastLogin===yISO){ u.streak=(u.streak||0)+1; u.points=(u.points||0)+ (u.streak%7===0?15:5); }
+  else{ u.streak=1; u.points=(u.points||0)+5; }
+  u.lastLogin=today;
+ }
+ saveDB();
+}
+function setSession(id){ S.userId=id; localStorage.setItem("ziyat_session",id); }
+function logout(){ S.userId=null; localStorage.removeItem("ziyat_session"); nav("home"); }
+
+/* ---------------------------- ИИ-АССИСТЕНТ ---------------------------- */
+async function askAI(chatKey, userText, lessonCtx){
+ if(!S.aiChats[chatKey]) S.aiChats[chatKey]=[];
+ S.aiChats[chatKey].push({role:"user",text:userText});
+ render();
+ const lang = S.lang==="kz"?"казахском":(S.lang==="en"?"английском":"русском");
+ const sys = "Ты — дружелюбный AI-ассистент образовательной платформы Ziyat для школьников Казахстана. "+
+  (lessonCtx? ("Ученик сейчас смотрит видео-урок «"+lessonCtx.title+"» ("+lessonCtx.desc+"). Помогай понять именно материал этого урока, объясняй просто и по шагам, как хороший наставник, приводи примеры. ") : "Помогай ученику с учёбой, мотивацией и выбором курсов/олимпиад на платформе. ")+
+  "Отвечай на "+lang+" языке, кратко и по делу (не более 6-8 предложений), дружелюбно.";
+ const history=(S.aiChats[chatKey]||[]).slice(-8).map(m=>({role:m.role==="user"?"user":"assistant",content:m.text}));
+ S.aiTyping=true; render();
+ try{
+  const resp = await fetch("https://api.anthropic.com/v1/messages",{
+   method:"POST", headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,system:sys,messages:history})
+  });
+  const data = await resp.json();
+  let text = "Извините, не получилось получить ответ. Попробуйте ещё раз.";
+  if(data && data.content){ text = data.content.map(b=>b.text||"").filter(Boolean).join("\n") || text; }
+  S.aiChats[chatKey].push({role:"bot",text});
+ }catch(e){
+  S.aiChats[chatKey].push({role:"bot",text:"Не удалось связаться с AI-сервисом (нет соединения). При размещении сайта на своём хостинге подключите собственный backend с API-ключом Anthropic — тогда ассистент будет работать напрямую."});
+ }
+ S.aiTyping=false; render();
+}
+
+/* ---------------------------- ПРОГРЕСС / ГЕЙМИФИКАЦИЯ ------------------ */
+function markLessonDone(courseId,lessonId){
+ const u=currentUser(); if(!u) return;
+ if(!u.progress[courseId]) u.progress[courseId]={done:[],quizScore:null};
+ if(!u.progress[courseId].done.includes(lessonId)){
+  u.progress[courseId].done.push(lessonId);
+  u.points=(u.points||0)+10;
+  toast("+10 баллов за урок ✅");
+  saveDB();
+ }
+}
+function courseProgress(u,course){
+ const done = (u.progress[course.id] && u.progress[course.id].done) || [];
+ return Math.round((done.length/course.lessons.length)*100);
+}
+function submitQuiz(course){
+ const answers=S.quizAnswers;
+ let correct=0;
+ course.quiz.forEach((q,i)=>{ if(answers[i]===q.a) correct++; });
+ const score=Math.round((correct/course.quiz.length)*100);
+ const u=currentUser();
+ if(!u.progress[course.id]) u.progress[course.id]={done:[],quizScore:null};
+ u.progress[course.id].quizScore=score;
+ const passed = score>=60;
+ if(passed && !u.progress[course.id].certified){
+  u.progress[course.id].certified=true;
+  u.points=(u.points||0)+30;
+  toast("Тест пройден! +30 баллов и сертификат 🎓");
+ }
+ S.quizResult={score,passed};
+ saveDB(); render();
+}
+
+/* ---------------------------- РЕНДЕР: ОБЩЕЕ --------------------------- */
+function icon(name){
+ const map={stem:"🧪",biz:"💼",olymp:"🏅",creative:"🎨",lang:"🗣",vol:"🤝",grant:"🎓",book:"📘",cal:"📅",trophy:"🏆",flame:"🔥",star:"⭐",bot:"🤖",check:"✔",heart:"❤",gear:"⚙",sun:"☀",moon:"🌙"};
+ return map[name]||"•";
+}
+function render(){
+ const u=currentUser();
+ const app=document.getElementById("app");
+ app.innerHTML = topbarHTML(u) + '<main>' + routeHTML(u) + '</main>' + footerHTML() + aiWidgetHTML(u) + modalHTML(u);
+ bindEvents(u);
+ window.scrollTo({top:0,behavior:"instant"});
+}
+function topbarHTML(u){
+ const links=[
+  ["home",t("nav_home")],["catalog",t("nav_catalog")],["courses",t("nav_courses")],
+  ["calendar",t("nav_calendar")],["leaderboard",t("nav_leaderboard")],["roadmap",t("nav_roadmap")]
+ ];
+ return `<header class="topbar"><div class="topbar-inner">
+  <a href="#" class="logo" data-nav="home"><span class="dot">Z</span>Ziyat</a>
+  <nav class="navlinks">${links.map(l=>`<a href="#" data-nav="${l[0]}" class="${S.route===l[0]?'active':''}">${l[1]}</a>`).join("")}
+  ${u&&u.role==="admin"?`<a href="#" data-nav="admin" class="${S.route==='admin'?'active':''}">${t("admin")}</a>`:""}
+  ${u&&u.role==="teacher"?`<a href="#" data-nav="teacher" class="${S.route==='teacher'?'active':''}">${t("teacher")}</a>`:""}
+  ${u&&u.role==="coordinator"?`<a href="#" data-nav="coordinator" class="${S.route==='coordinator'?'active':''}">${t("coordinator")}</a>`:""}
+  </nav>
+  <div class="nav-right">
+   <select class="lang-select" id="langSelect"><option value="ru" ${S.lang==='ru'?'selected':''}>RU</option><option value="kz" ${S.lang==='kz'?'selected':''}>KZ</option><option value="en" ${S.lang==='en'?'selected':''}>EN</option></select>
+   <button class="icon-btn" id="themeToggle" title="Тема">${DB.settings.theme==='dark'?icon('sun'):icon('moon')}</button>
+   ${u?`<a href="#" data-nav="${u.role==='student'?'dashboard':u.role}" class="btn btn-outline btn-sm">${icon('star')} ${u.name.split(' ')[0]}</a>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn">${t("logout")}</button>`
+      :`<a href="#" data-nav="auth" class="btn btn-primary btn-sm">${t("login")}</a>`}
+  </div>
+ </div></header>`;
+}
+function footerHTML(){
+ return `<footer><div class="container">
+ <p><b>Ziyat</b> — платформа возможностей и персонализированного обучения для школьников Казахстана.</p>
+ <p style="margin-top:6px">Проект команды Future Minds Hub · Future Minds Hackathon 2026 · трек Social Impact</p>
+ </div></footer>`;
+}
+
+/* ---------------------------- РОУТЕР ---------------------------------- */
+function routeHTML(u){
+ switch(S.route){
+  case "home": return homeView(u);
+  case "auth": return authView();
+  case "profile-setup": return profileSetupView(u);
+  case "catalog": return catalogView(u);
+  case "courses": return coursesView(u);
+  case "course": return courseDetailView(u, S.params.id);
+  case "dashboard": return u? dashboardView(u) : authView();
+  case "admin": return (u&&u.role==="admin")? adminView(u) : accessDenied();
+  case "teacher": return (u&&u.role==="teacher")? teacherView(u) : accessDenied();
+  case "coordinator": return (u&&u.role==="coordinator")? coordinatorView(u) : accessDenied();
+  case "calendar": return u? calendarView(u) : authView();
+  case "leaderboard": return leaderboardView(u);
+  case "shop": return shopView(u);
+  case "roadmap": return roadmapView();
+  case "settings": return u? settingsView(u) : authView();
+  case "certificate": return u? certificateView(u,S.params.cid) : authView();
+  default: return homeView(u);
+ }
+}
+function accessDenied(){ return `<div class="container section"><div class="empty-state"><div class="big">🔒</div><h3>${t("access_denied_h")}</h3><p>${t("access_denied_p")}</p></div></div>`; }
+
+/* ---------------------------- ГЛАВНАЯ ---------------------------------- */
+function homeView(u){
+ return `
+ <section class="hero"><div class="container hero-grid">
+  <div>
+   <div class="eyebrow">${t("hero_eyebrow")}</div>
+   <h1>${t("hero_h1")}</h1>
+   <p class="lead">${t("hero_lead")}</p>
+   <div class="hero-actions">
+    <a href="#" data-nav="catalog" class="btn btn-primary">${t("find")} →</a>
+    <a href="#" data-nav="courses" class="btn btn-accent">${t("start")}</a>
+   </div>
+   <div class="hero-stats">
+    <div><b>${DB.opportunities.length}+</b><span>${t("hero_stat_opps")}</span></div>
+    <div><b>${DB.courses.length}</b><span>${t("hero_stat_courses")}</span></div>
+    <div><b>7–12</b><span>${t("hero_stat_grades")}</span></div>
+   </div>
+  </div>
+  <div class="hero-visual"><div class="orb o1"></div><div class="orb o2"></div>
+   <span class="glyph">Z</span>
+   <div class="cap">${t("hero_quote")}</div>
+  </div>
+ </div></section>
+
+ <section class="section"><div class="container">
+  <div class="eyebrow">${t("what_eyebrow")}</div>
+  <h2 style="margin:10px 0 34px;max-width:20ch">${t("what_h2")}</h2>
+  <div class="grid grid-3">
+   <div class="card feature-card"><div class="ico">🎯</div><h3>${t("f1_h")}</h3><p>${t("f1_p")}</p></div>
+   <div class="card feature-card"><div class="ico">${icon('bot')}</div><h3>${t("f2_h")}</h3><p>${t("f2_p")}</p></div>
+   <div class="card feature-card"><div class="ico">🗺️</div><h3>${t("f3_h")}</h3><p>${t("f3_p")}</p></div>
+   <div class="card feature-card"><div class="ico">📊</div><h3>${t("f4_h")}</h3><p>${t("f4_p")}</p></div>
+   <div class="card feature-card"><div class="ico">🔥</div><h3>${t("f5_h")}</h3><p>${t("f5_p")}</p></div>
+   <div class="card feature-card"><div class="ico">👩‍🏫</div><h3>${t("f6_h")}</h3><p>${t("f6_p")}</p></div>
+  </div>
+ </div></section>
+
+ <section class="section" style="background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line)"><div class="container">
+  <div class="eyebrow">${t("forwhom_eyebrow")}</div>
+  <h2 style="margin:10px 0 30px;max-width:24ch">${t("forwhom_h2")}</h2>
+  <div class="grid grid-4">
+   ${[t("forwhom_1"),t("forwhom_2"),t("forwhom_3"),t("forwhom_4")].map(x=>`<div class="card" style="padding:20px"><p style="font-size:.92rem">${x}</p></div>`).join("")}
+  </div>
+ </div></section>
+
+ <section class="section"><div class="container" style="text-align:center">
+  <h2 style="max-width:26ch;margin:0 auto 16px">${t("path_h2")}</h2>
+  <p style="color:var(--ink-soft);max-width:54ch;margin:0 auto 28px">${t("path_p")}</p>
+  <a href="#" data-nav="${u?'dashboard':'auth'}" class="btn btn-primary">${u?t("profile"):t("register")} →</a>
+ </div></section>`;
+}
+
+/* ---------------------------- АВТОРИЗАЦИЯ ------------------------------ */
+function authView(){
+ const tab = S.authTab || "login";
+ return `<div class="container auth-wrap">
+ <div class="card auth-card">
+  <div class="auth-tabs">
+   <button data-authtab="login" class="${tab==='login'?'active':''}">${t("login")}</button>
+   <button data-authtab="register" class="${tab==='register'?'active':''}">${t("register")}</button>
+  </div>
+  ${S.authError?`<div class="error-box">${S.authError}</div>`:""}
+  <div class="oauth-row">
+   <button class="oauth-btn" id="oauthGoogle">🔴 ${t("oauth_google")}</button>
+   <button class="oauth-btn" id="oauthApple">🍎 ${t("oauth_apple")}</button>
+  </div>
+  <div class="divider">${t("or_email")}</div>
+  ${tab==='login' ? `
+   <form id="loginForm">
+    <div class="form-field"><label>${t("login_email")}</label><input type="email" name="email" required placeholder="you@example.com"></div>
+    <div class="form-field"><label>${t("login_password")}</label><input type="password" name="password" required placeholder="••••••••"></div>
+    <button class="btn btn-primary" style="width:100%" type="submit">${t("login")}</button>
+   </form>
+   <div class="demo-box"><b>${t("demo_title")}</b><br>${t("demo_student")}: demo@ziyat.kz / Demo2026!<br>${t("demo_teacher")}: teacher@ziyat.kz / Teacher2026!<br>${t("demo_coord")}: coordinator@ziyat.kz / Coord2026!<br>${t("demo_admin")}: admin@ziyat.kz / Admin2026!</div>
+  `:`
+   <form id="registerForm">
+    <div class="form-field"><label>${t("reg_name")}</label><input type="text" name="name" required placeholder="${t("reg_name_ph")}"></div>
+    <div class="form-field"><label>${t("login_email")}</label><input type="email" name="email" required placeholder="${t("reg_email_ph")}"></div>
+    <div class="form-field"><label>${t("login_password")}</label><input type="password" name="password" required placeholder="${t("reg_pass_ph")}"></div>
+    <div class="form-field"><label>${t("reg_confirm")}</label><input type="password" name="confirm" required></div>
+    <button class="btn btn-primary" style="width:100%" type="submit">${t("register")}</button>
+   </form>
+  `}
+ </div></div>`;
+}
+function profileSetupView(u){
+ if(!u) return authView();
+ const interestsAll=["STEM","Бизнес","Олимпиады","Творчество","Языки","Волонтёрство"];
+ const goalKeys=[["goal_ent","Подготовка к ЕНТ"],["goal_olymp","Подготовка к олимпиаде"],["goal_repeat","Повторение темы"],["goal_uni","Поступление в вуз"]];
+ return `<div class="container auth-wrap" style="max-width:560px">
+ <div class="card auth-card">
+  <div class="eyebrow">${t("setup_step")}</div>
+  <h2 style="margin:8px 0 22px">${t("setup_h2")}</h2>
+  <form id="profileForm">
+   <div class="form-field"><label>${t("setup_grade")}</label><select name="grade" required>
+    <option value="">${t("setup_grade_ph")}</option>
+    ${[7,8,9,10,11,12].map(g=>`<option value="${g}" ${u.grade==g?'selected':''}>${g} ${t("setup_grade_unit")}</option>`).join("")}
+   </select></div>
+   <div class="form-field"><label>${t("setup_interests")}</label>
+    <div class="check-grid" id="interestChips">
+     ${interestsAll.map(i=>`<div class="check-chip ${u.interests.includes(i)?'active':''}" data-int="${i}">${dirLabel(i)}</div>`).join("")}
+    </div>
+   </div>
+   <div class="form-field"><label>${t("setup_goal")}</label><select name="goals">
+    ${goalKeys.map(([key,ruVal])=>`<option value="${ruVal}" ${u.goals===ruVal?'selected':''}>${t(key)}</option>`).join("")}
+   </select></div>
+   <button class="btn btn-primary" style="width:100%" type="submit">${t("setup_save")}</button>
+  </form>
+ </div></div>`;
+}
+
+/* ---------------------------- КАТАЛОГ ВОЗМОЖНОСТЕЙ ---------------------- */
+function catalogView(u){
+ let list = DB.opportunities.slice();
+ if(S.filterDir) list=list.filter(o=>o.dir===S.filterDir);
+ if(S.filterGrade) list=list.filter(o=>gradeInRange(S.filterGrade,o.grades));
+ list.sort((a,b)=> S.filterSort==="deadline" ? new Date(a.deadline)-new Date(b.deadline) : a.title.localeCompare(b.title));
+ return `<div class="container section-tight">
+  <div class="eyebrow">${t("nav_catalog")}</div>
+  <h2 style="margin:8px 0 24px">${t("catalog_h2")}</h2>
+  <div class="filters">
+   <select id="fDir"><option value="">${t("filter_alldir")}</option>${DIRS.map(d=>`<option value="${d}" ${S.filterDir===d?'selected':''}>${dirLabel(d)}</option>`).join("")}</select>
+   <select id="fGrade"><option value="">${t("filter_anygrade")}</option>${[7,8,9,10,11,12].map(g=>`<option value="${g}" ${S.filterGrade==g?'selected':''}>${g} ${t("grade_word")}</option>`).join("")}</select>
+   <select id="fSort"><option value="deadline" ${S.filterSort==='deadline'?'selected':''}>${t("filter_bydeadline")}</option><option value="az" ${S.filterSort==='az'?'selected':''}>${t("filter_byaz")}</option></select>
+   <span style="color:var(--ink-soft);font-size:.85rem">${list.length} ${t("results_word")}</span>
+  </div>
+  <div class="grid grid-3">
+   ${list.map(o=>oppCardHTML(o,u)).join("") || `<div class="empty-state"><div class="big">🔍</div><p>${t("empty_search")}</p></div>`}
+  </div>
+ </div>`;
+}
+function gradeInRange(g,range){ const [a,b]=range.split("-").map(Number); return Number(g)>=a && Number(g)<=b; }
+function oppCardHTML(o,u){
+ const days=daysUntil(o.deadline);
+ const fav = u && u.favorites.includes(o.id);
+ const applied = u && u.applied.includes(o.id);
+ return `<div class="card opp-card">
+  <div class="top-row"><span class="pill ${DIR_CLASS[o.dir]}">${dirLabel(o.dir)}</span>
+   <button class="fav-btn ${fav?'active':''}" data-fav="${o.id}" title="${t('fav_opps')}">${icon('heart')}</button></div>
+  <h3>${L(o,'title')}</h3>
+  <div class="meta"><span>🎓 ${o.grades} ${t("grade_word")}</span><span class="deadline-tag ${days<=10?'deadline-soon':''}">⏰ ${t("deadline_prefix")} ${fmtDate(o.deadline)}${days>=0?` (${days} ${t("deadline_days")})`:` (${t("deadline_over")})`}</span></div>
+  <p class="desc">${L(o,'desc')}</p>
+  <div class="row-btn">
+   <button class="btn btn-primary btn-sm" data-apply="${o.id}" ${applied?'disabled':''}>${applied?t("applied_btn"):t("apply_btn")}</button>
+  </div>
+ </div>`;
+}
+
+/* ---------------------------- КУРСЫ ------------------------------------ */
+function coursesView(u){
+ return `<div class="container section-tight">
+  <div class="eyebrow">${t("nav_courses")}</div>
+  <h2 style="margin:8px 0 24px">${t("courses_h2")}</h2>
+  <div class="grid grid-3">${DB.courses.map(c=>courseCardHTML(c,u)).join("")}</div>
+ </div>`;
+}
+function courseCardHTML(c,u){
+ const pct = u? courseProgress(u,c) : 0;
+ return `<div class="card course-card">
+  <div class="course-thumb"><span class="badge">${dirLabel(c.subject)}</span>${c.cover}</div>
+  <div class="course-body">
+   <h3 style="font-size:1.05rem">${L(c,'title')}</h3>
+   <p style="font-size:.86rem;color:var(--ink-soft);flex:1">${L(c,'desc')}</p>
+   <div style="font-size:.78rem;color:var(--ink-soft)">${c.lessons.length} ${t("lessons_word")} · ${t("minitest_word")}</div>
+   ${u?`<div class="progressbar"><i style="width:${pct}%"></i></div><div style="font-size:.78rem;color:var(--ink-soft)">${pct}% ${t("pct_done")}</div>`:''}
+   <a href="#" data-nav="course" data-id="${c.id}" class="btn btn-outline btn-sm" style="margin-top:6px">${t("open_course")}</a>
+  </div>
+ </div>`;
+}
+function courseDetailView(u,id){
+ const c=DB.courses.find(x=>x.id===id);
+ if(!c) return `<div class="container section"><div class="empty-state">${t("course_not_found")}</div></div>`;
+ const activeLid = S.courseTab[c.id] || c.lessons[0].id;
+ const lesson = c.lessons.find(l=>l.id===activeLid);
+ const done = u && u.progress[c.id] ? u.progress[c.id].done : [];
+ const allDone = u && done.length===c.lessons.length;
+ const cert = u && u.progress[c.id] && u.progress[c.id].certified;
+ return `<div class="container section-tight">
+  <div class="eyebrow">${dirLabel(c.subject)}</div>
+  <h2 style="margin:8px 0 22px">${L(c,'title')}</h2>
+  <div class="course-detail">
+   <div>
+    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/${lesson.yt}" title="${escAttr(lesson.title)}" allowfullscreen loading="lazy"></iframe></div>
+    <div style="margin-top:16px" class="card" style="padding:20px">
+     <h3 style="font-size:1.1rem">${lesson.title}</h3>
+     <p style="color:var(--ink-soft);margin-top:8px;font-size:.92rem">${lesson.desc}</p>
+     <p class="hint">${t("subtitles_hint")}</p>
+     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      ${u? `<button class="btn btn-primary btn-sm" data-donelesson="${c.id}|${lesson.id}" ${done.includes(lesson.id)?'disabled':''}>${done.includes(lesson.id)?t("already_done"):t("mark_done")}</button>`
+         : `<a href="#" data-nav="auth" class="btn btn-primary btn-sm">${t("login_to_track")}</a>`}
+      <button class="btn btn-outline btn-sm" id="askAiLesson">${icon('bot')} ${S.lang==='kz'?'Осы сабақ туралы AI-дан сұра':(S.lang==='en'?'Ask AI about this lesson':'Спросить AI про этот урок')}</button>
+     </div>
+    </div>
+
+    ${u ? `<div class="card" style="padding:24px;margin-top:20px">
+     <h3 style="font-size:1.1rem;margin-bottom:14px">${t("minitest_title")}</h3>
+     ${!allDone ? `<p style="color:var(--ink-soft);font-size:.9rem">${t("minitest_locked")} ${c.lessons.length} ${t("minitest_locked2")}</p>` : quizHTML(c)}
+    </div>` : ""}
+
+    ${cert ? `<a href="#" data-nav="certificate" data-cid="${c.id}" class="btn btn-accent" style="margin-top:18px">${t("get_cert")}</a>` : ""}
+   </div>
+   <aside>
+    <div class="card" style="padding:16px">
+     <h4 style="font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin-bottom:12px">${t("course_lessons_title")}</h4>
+     <div class="lesson-list">
+      ${c.lessons.map((l,i)=>`<div class="lesson-item ${l.id===activeLid?'active':''} ${done.includes(l.id)?'done':''}">
+       <div class="num">${done.includes(l.id)?'✓':i+1}</div>
+       <button data-lesson="${c.id}|${l.id}"><b style="font-size:.86rem">${l.title}</b><small>${Math.max(3,(i+3))} ${t("lesson_word_min")}</small></button>
+      </div>`).join("")}
+     </div>
+    </div>
+   </aside>
+  </div>
+ </div>`;
+}
+function quizHTML(c){
+ if(S.quizResult && S.quizResult._course===c.id){
+  const r=S.quizResult;
+  return `<div class="quiz-result ${r.passed?'pass':'fail'}"><b>${r.passed?t("quiz_passed"):t("quiz_notyet")}</b><p>${t("quiz_result_word")}: ${r.score}%. ${r.passed?t("quiz_cert_ready"):t("quiz_need60")}</p></div>
+   <button class="btn btn-outline btn-sm" style="margin-top:10px" id="retryQuiz">${t("quiz_retry")}</button>`;
+ }
+ return `<form id="quizForm">${c.quiz.map((q,i)=>`
+  <div class="quiz-q"><b style="font-size:.94rem">${i+1}. ${q.q}</b>
+   <div class="quiz-opts">${q.opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" required> ${o}</label>`).join("")}</div>
+  </div>`).join("")}
+  <button class="btn btn-primary" style="margin-top:16px" type="submit">${t("quiz_check")}</button>
+  <input type="hidden" id="quizCourseId" value="${c.id}">
+ </form>`;
+}
+
+/* ---------------------------- ЛИЧНЫЙ КАБИНЕТ --------------------------- */
+function dashboardView(u){
+ const favs = DB.opportunities.filter(o=>u.favorites.includes(o.id));
+ const upcoming = favs.concat(DB.opportunities.filter(o=>u.applied.includes(o.id)&&!u.favorites.includes(o.id))).sort((a,b)=>new Date(a.deadline)-new Date(b.deadline)).slice(0,5);
+ const myCourses = DB.courses.filter(c=>u.progress[c.id]);
+ const recCourses = DB.courses.filter(c=>u.interests.includes(c.subject) && !u.progress[c.id]).slice(0,3);
+ const recOpps = DB.opportunities.filter(o=>u.interests.includes(o.dir) && !u.favorites.includes(o.id) && !u.applied.includes(o.id)).slice(0,3);
+ return `<div class="container section-tight">
+  <div class="eyebrow">${t("profile")}</div>
+  <h2 style="margin:8px 0 24px">${t("hi_word")} ${u.name.split(' ')[0]} 👋</h2>
+  <div class="grid grid-4" style="margin-bottom:30px">
+   <div class="card stat-tile"><b>${u.points||0}</b><span>${t("points_word")}</span></div>
+   <div class="card stat-tile"><b>${u.streak||0} ${icon('flame')}</b><span>${t("days_streak")}</span></div>
+   <div class="card stat-tile"><b>${favs.length}</b><span>${t("in_favs")}</span></div>
+   <div class="card stat-tile"><b>${myCourses.length}</b><span>${t("courses_started")}</span></div>
+  </div>
+  <div class="grid grid-2">
+   <div class="card" style="padding:22px">
+    <h3 style="font-size:1.05rem;margin-bottom:14px">${t("my_courses")}</h3>
+    ${myCourses.length? myCourses.map(c=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:6px"><a href="#" data-nav="course" data-id="${c.id}"><b>${L(c,'title')}</b></a><span>${courseProgress(u,c)}%</span></div><div class="progressbar"><i style="width:${courseProgress(u,c)}%"></i></div></div>`).join("") : `<p class="hint">${t("no_courses_yet")} <a href="#" data-nav="courses" style="color:var(--navy);font-weight:700">${t("go_to_courses")}</a></p>`}
+   </div>
+   <div class="card" style="padding:22px">
+    <h3 style="font-size:1.05rem;margin-bottom:6px">${t("upcoming_deadlines")}</h3>
+    ${upcoming.length? upcoming.map(o=>`<div class="deadline-row"><span style="font-size:.88rem">${L(o,'title')}</span><span class="deadline-tag ${daysUntil(o.deadline)<=10?'deadline-soon':''}" style="font-size:.8rem">${fmtDate(o.deadline)}</span></div>`).join("") : `<p class="hint">${t("no_deadlines")}</p>`}
+   </div>
+  </div>
+  <div class="grid grid-2" style="margin-top:22px">
+   <div class="card" style="padding:22px">
+    <h3 style="font-size:1.05rem;margin-bottom:14px">${t("fav_opps")}</h3>
+    ${favs.length? favs.map(o=>`<div class="deadline-row"><span style="font-size:.88rem">${L(o,'title')}</span><span class="pill ${DIR_CLASS[o.dir]}" style="font-size:.65rem">${dirLabel(o.dir)}</span></div>`).join("") : `<p class="hint">${t("fav_empty")}</p>`}
+   </div>
+   <div class="card" style="padding:22px">
+    <h3 style="font-size:1.05rem;margin-bottom:14px">${t("recs_title")}</h3>
+    ${recCourses.concat(recOpps).length ? [...recCourses.map(c=>`<div class="deadline-row"><span style="font-size:.88rem">📘 ${L(c,'title')}</span><a href="#" data-nav="course" data-id="${c.id}" class="btn btn-ghost btn-sm">${t("open_word")}</a></div>`),...recOpps.map(o=>`<div class="deadline-row"><span style="font-size:.88rem">🎯 ${L(o,'title')}</span><span class="pill ${DIR_CLASS[o.dir]}" style="font-size:.65rem">${dirLabel(o.dir)}</span></div>`)].join("") : `<p class="hint">${t("recs_empty")}</p>`}
+   </div>
+  </div>
+  <div style="text-align:center;margin-top:30px">
+   <a href="#" data-nav="settings" class="btn btn-outline btn-sm">${icon('gear')} ${t("profile_settings")}</a>
+   <a href="#" data-nav="shop" class="btn btn-outline btn-sm">${t("shop_link")}</a>
+  </div>
+ </div>`;
+}
+
+/* ---------------------------- КАЛЕНДАРЬ --------------------------------- */
+function calendarView(u){
+ const y=S.calYear, m=S.calMonth;
+ const first=new Date(y,m,1); const startDow=(first.getDay()+6)%7; // ПН=0
+ const daysInMonth=new Date(y,m+1,0).getDate();
+ const monthName=first.toLocaleDateString("ru-RU",{month:"long",year:"numeric"});
+ const events = DB.calendarEvents[u.id]||[];
+ let cells="";
+ for(let i=0;i<startDow;i++) cells+=`<div class="cal-cell muted"></div>`;
+ const todayStr = todayISO();
+ for(let d=1; d<=daysInMonth; d++){
+  const dateStr = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  const dayEvents = events.filter(e=> dateStr>=e.start && dateStr<=(e.end||e.start));
+  cells+=`<div class="cal-cell ${dateStr===todayStr?'today':''}" data-day="${dateStr}">
+   <div class="dnum">${d}</div>
+   ${dayEvents.slice(0,3).map(e=>`<div class="cal-evt" style="background:${e.color}" data-evt="${e.id}">${e.title}</div>`).join("")}
+  </div>`;
+ }
+ return `<div class="container section-tight">
+  <div class="eyebrow">${t("nav_calendar")}</div>
+  <div class="cal-head">
+   <h2>Мой календарь — ${monthName}</h2>
+   <div style="display:flex;gap:8px">
+    <button class="btn btn-ghost btn-sm" id="calPrev">← </button>
+    <button class="btn btn-ghost btn-sm" id="calNext"> →</button>
+    <button class="btn btn-primary btn-sm" id="calAdd">+ Добавить событие</button>
+   </div>
+  </div>
+  <div class="cal-grid">
+   ${["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(d=>`<div class="cal-dow">${d}</div>`).join("")}
+   ${cells}
+  </div>
+ </div>`;
+}
+
+/* ---------------------------- РЕЙТИНГ / МАГАЗИН -------------------------- */
+function leaderboardView(u){
+ const students = DB.users.filter(x=>x.role==="student").sort((a,b)=>(b.points||0)-(a.points||0));
+ return `<div class="container section-tight">
+  <div class="eyebrow">${t("nav_leaderboard")}</div>
+  <h2 style="margin:8px 0 24px">Рейтинг учеников</h2>
+  <div class="card" style="padding:14px">
+   ${students.map((s,i)=>`<div class="lb-row ${u&&s.id===u.id?'me':''}">
+    <div class="lb-rank ${i===0?'gold':i===1?'silver':i===2?'bronze':''}">${i+1}</div>
+    <div style="flex:1"><b style="font-size:.92rem">${s.name}</b><br><span class="hint">${s.grade?s.grade+' класс':''} ${s.streak?`· <span class="streak-flame">${icon('flame')} ${s.streak}</span>`:''}</span></div>
+    <b>${s.points||0} б.</b>
+   </div>`).join("") || `<p class="empty-state">Пока нет учеников в рейтинге.</p>`}
+  </div>
+ </div>`;
+}
+function shopView(u){
+ if(!u) return authView();
+ return `<div class="container section-tight">
+  <div class="eyebrow">Магазин</div>
+  <h2 style="margin:8px 0 6px">Магазин баллов</h2>
+  <p class="hint" style="margin-bottom:24px">У вас <b>${u.points||0}</b> баллов — зарабатывайте их за прохождение уроков, тесты и ежедневный стрик.</p>
+  <div class="grid grid-3">
+   ${SHOP_ITEMS.map(it=>{
+    const owned=u.purchased.includes(it.id);
+    return `<div class="card" style="padding:22px;text-align:center">
+     <div style="font-size:2.2rem;margin-bottom:10px">${it.icon}</div>
+     <h3 style="font-size:1rem">${it.name}</h3>
+     <p class="hint" style="margin:8px 0 14px">${it.cost} баллов</p>
+     <button class="btn ${owned?'btn-ghost':'btn-primary'} btn-sm" data-buy="${it.id}" ${owned||u.points<it.cost?'disabled':''}>${owned?'Получено ✓':'Купить'}</button>
+    </div>`;
+   }).join("")}
+  </div>
+ </div>`;
+}
+
+/* ---------------------------- ROADMAP ------------------------------------ */
+function roadmapView(){
+ const items=[
+  ["7–8","Знакомство и профориентация",["Пробуем разные направления: STEM, языки, творчество","Формируем базовые навыки и учебную дисциплину","Первые лёгкие олимпиады и конкурсы для уверенности"]],
+  ["9","Выбор профиля",["Определяем сильный предмет / профильное направление","Начинаем закрывать пробелы в базовых темах","Первые серьёзные олимпиады уровня города/области"]],
+  ["10","Активная подготовка",["Систематическая подготовка к ЕНТ по профильным предметам","Участие в республиканских олимпиадах и научных конкурсах","Формирование портфолио: проекты, сертификаты, эссе"]],
+  ["11","Финишная подготовка",["Интенсивная подготовка к ЕНТ и международным экзаменам (IELTS)","Гранты, летние школы, стартап- и хакатон-программы","Подготовка документов и портфолио для поступления"]],
+  ["12","Поступление",["Финальная подготовка к экзаменам и подача документов","Гранты и стипендиальные программы","Осознанный выбор вуза и специальности"]]
+ ];
+ return `<div class="container section-tight">
+  <div class="eyebrow">${t("nav_roadmap")}</div>
+  <h2 style="margin:8px 0 24px">Roadmap для 7–12 классов</h2>
+  <div class="card" style="padding:10px 26px">
+   ${items.map(it=>`<div class="rm-item"><div class="rm-grade">${it[0]}</div><div><h3 style="font-size:1.05rem;margin-bottom:8px">${it[1]}</h3><ul style="padding-left:18px;color:var(--ink-soft);font-size:.9rem;display:flex;flex-direction:column;gap:4px">${it[2].map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`).join("")}
+  </div>
+ </div>`;
+}
+
+/* ---------------------------- НАСТРОЙКИ ----------------------------------- */
+function settingsView(u){
+ return `<div class="container section-tight" style="max-width:640px">
+  <div class="eyebrow">Настройки</div>
+  <h2 style="margin:8px 0 24px">Настройки профиля</h2>
+  <div class="card" style="padding:24px;margin-bottom:20px">
+   <h3 style="font-size:1rem;margin-bottom:14px">Профиль</h3>
+   <form id="settingsProfileForm">
+    <div class="form-field"><label>Имя</label><input type="text" name="name" value="${u.name}"></div>
+    <div class="form-field"><label>Класс</label><select name="grade">${[7,8,9,10,11,12].map(g=>`<option value="${g}" ${u.grade==g?'selected':''}>${g} класс</option>`).join("")}</select></div>
+    <div class="form-field"><label>Интересы</label><div class="check-grid" id="settingsInterests">${["STEM","Бизнес","Олимпиады","Творчество","Языки","Волонтёрство"].map(i=>`<div class="check-chip ${u.interests.includes(i)?'active':''}" data-int="${i}">${i}</div>`).join("")}</div></div>
+    <button class="btn btn-primary btn-sm" type="submit">Сохранить</button>
+   </form>
+  </div>
+  <div class="card" style="padding:24px;margin-bottom:20px">
+   <h3 style="font-size:1rem;margin-bottom:14px">Специальные возможности</h3>
+   <div class="a11y-bar"><span class="hint">Размер шрифта:</span>
+    <button class="btn btn-ghost btn-sm" id="fsMinus">A−</button>
+    <button class="btn btn-ghost btn-sm" id="fsReset">A</button>
+    <button class="btn btn-ghost btn-sm" id="fsPlus">A+</button>
+   </div>
+   <p class="hint" style="margin-top:10px">Видео на курсах поддерживают субтитры YouTube (значок «CC» в плеере) для учеников с нарушением слуха.</p>
+  </div>
+  <div class="card" style="padding:24px;margin-bottom:20px">
+   <h3 style="font-size:1rem;margin-bottom:6px">Telegram-уведомления</h3>
+   <p class="hint" style="margin-bottom:12px">О приближающихся дедлайнах и новых курсах. Для реальной отправки сообщений на проде нужно подключить Telegram Bot API на бэкенде (см. README).</p>
+   <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="telegramToggle" ${DB.settings.telegram?'checked':''}> Включить уведомления (демо)</label>
+  </div>
+  <button class="btn btn-outline btn-sm" id="logoutBtn2">Выйти из аккаунта</button>
+ </div>`;
+}
+
+/* ---------------------------- СЕРТИФИКАТ ----------------------------------- */
+function certificateView(u,cid){
+ const c=DB.courses.find(x=>x.id===cid);
+ if(!c || !(u.progress[cid]&&u.progress[cid].certified)) return `<div class="container section"><div class="empty-state">Сертификат недоступен — сначала пройдите курс и тест.</div></div>`;
+ return `<div class="container section-tight" style="max-width:760px">
+  <div class="certificate">
+   <div class="eyebrow" style="color:var(--sand)">СЕРТИФИКАТ</div>
+   <h2>Ziyat подтверждает, что</h2>
+   <h1 style="font-size:1.8rem;margin:6px 0">${u.name}</h1>
+   <p style="color:var(--ink-soft)">успешно завершил(а) курс</p>
+   <h2 style="font-size:1.5rem">«${c.title}»</h2>
+   <p style="color:var(--ink-soft);margin-top:10px">Дата: ${fmtDate(todayISO())}</p>
+   <div class="sig"><span>Платформа Ziyat</span><span>Future Minds Hub</span></div>
+  </div>
+  <div style="text-align:center;margin-top:20px"><button class="btn btn-primary btn-sm" onclick="window.print()">🖨 Распечатать / сохранить PDF</button></div>
+ </div>`;
+}
+
+/* ---------------------------- АДМИН-ПАНЕЛЬ ---------------------------------- */
+function adminView(u){
+ const tab=S.adminTab;
+ return `<div class="container section-tight">
+  <div class="eyebrow">${t("admin")}</div>
+  <h2 style="margin:8px 0 20px">Админ-панель</h2>
+  <div class="tab-row">
+   <button class="tab-btn ${tab==='opps'?'active':''}" data-admintab="opps">Возможности</button>
+   <button class="tab-btn ${tab==='courses'?'active':''}" data-admintab="courses">Курсы</button>
+   <button class="tab-btn ${tab==='users'?'active':''}" data-admintab="users">Пользователи</button>
+  </div>
+  ${tab==='opps'? adminOppsHTML() : tab==='courses' ? adminCoursesHTML() : adminUsersHTML()}
+ </div>`;
+}
+function adminOppsHTML(){
+ return `<div class="card" style="padding:22px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+   <h3 style="font-size:1rem">Список возможностей (${DB.opportunities.length})</h3>
+   <button class="btn btn-primary btn-sm" id="addOppBtn">+ Добавить возможность</button>
+  </div>
+  <table class="admin-table"><thead><tr><th>Название</th><th>Направление</th><th>Класс</th><th>Дедлайн</th><th></th></tr></thead>
+  <tbody>${DB.opportunities.map(o=>`<tr><td>${o.title}</td><td>${o.dir}</td><td>${o.grades}</td><td>${fmtDate(o.deadline)}</td>
+   <td style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" data-editopp="${o.id}">Изменить</button><button class="btn btn-ghost btn-sm" data-delopp="${o.id}">Удалить</button></td></tr>`).join("")}</tbody></table>
+ </div>`;
+}
+function adminCoursesHTML(){
+ return `<div class="card" style="padding:22px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+   <h3 style="font-size:1rem">Список курсов (${DB.courses.length})</h3>
+   <button class="btn btn-primary btn-sm" id="addCourseBtn">+ Добавить курс</button>
+  </div>
+  <table class="admin-table"><thead><tr><th>Название</th><th>Направление</th><th>Уроков</th><th></th></tr></thead>
+  <tbody>${DB.courses.map(c=>`<tr><td>${c.title}</td><td>${c.subject}</td><td>${c.lessons.length}</td>
+   <td style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" data-editcourse="${c.id}">Изменить</button><button class="btn btn-ghost btn-sm" data-delcourse="${c.id}">Удалить</button></td></tr>`).join("")}</tbody></table>
+ </div>`;
+}
+function adminUsersHTML(){
+ return `<div class="card" style="padding:22px">
+  <h3 style="font-size:1rem;margin-bottom:16px">Пользователи (${DB.users.length})</h3>
+  <table class="admin-table"><thead><tr><th>Имя</th><th>Email</th><th>Роль</th><th>Баллы</th></tr></thead>
+  <tbody>${DB.users.map(x=>`<tr><td>${x.name}</td><td>${x.email}</td><td><span class="badge-role">${x.role}</span></td><td>${x.points||0}</td></tr>`).join("")}</tbody></table>
+ </div>`;
+}
+
+/* ---------------------------- ПАНЕЛЬ УЧИТЕЛЯ -------------------------------- */
+function teacherView(u){
+ const students=DB.users.filter(x=>x.role==="student");
+ return `<div class="container section-tight">
+  <div class="eyebrow">${t("teacher")}</div>
+  <h2 style="margin:8px 0 20px">Панель учителя</h2>
+  <div class="grid grid-2">
+   <div class="card" style="padding:22px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+     <h3 style="font-size:1rem">Мои курсы</h3><button class="btn btn-primary btn-sm" id="addCourseBtn">+ Добавить курс</button>
+    </div>
+    ${DB.courses.map(c=>`<div class="deadline-row"><span style="font-size:.88rem">${c.title}</span><button class="btn btn-ghost btn-sm" data-editcourse="${c.id}">Изменить</button></div>`).join("")}
+   </div>
+   <div class="card" style="padding:22px">
+    <h3 style="font-size:1rem;margin-bottom:14px">Прогресс учеников</h3>
+    ${students.map(s=>{
+     const total=DB.courses.length; const started=Object.keys(s.progress||{}).length;
+     return `<div class="deadline-row"><span style="font-size:.88rem">${s.name} · ${s.grade||'—'} класс</span><span class="hint">${started}/${total} курсов</span></div>`;
+    }).join("") || `<p class="hint">Пока нет зарегистрированных учеников.</p>`}
+   </div>
+  </div>
+  <div class="card" style="padding:22px;margin-top:20px">
+   <h3 style="font-size:1rem;margin-bottom:14px">Добавить занятие в календарь</h3>
+   <button class="btn btn-outline btn-sm" id="calAdd">+ Добавить урок в свой календарь</button>
+  </div>
+ </div>`;
+}
+
+/* ---------------------------- ПАНЕЛЬ КООРДИНАТОРА ---------------------------- */
+function coordinatorView(u){
+ const students=DB.users.filter(x=>x.role==="student");
+ const activeSid = S.coordStudent || (students[0]&&students[0].id);
+ const notes=(DB.coordinatorNotes[activeSid]||[]);
+ const activeStudent=students.find(s=>s.id===activeSid);
+ return `<div class="container section-tight">
+  <div class="eyebrow">${t("coordinator")}</div>
+  <h2 style="margin:8px 0 20px">Панель координатора</h2>
+  <div class="course-detail">
+   <div class="card" style="padding:22px">
+    <h3 style="font-size:1rem;margin-bottom:14px">Учёт по ученику: ${activeStudent?activeStudent.name:'—'}</h3>
+    ${activeStudent? `<p class="hint">Класс: ${activeStudent.grade||'—'} · Баллы: ${activeStudent.points||0} · Стрик: ${activeStudent.streak||0} дн.</p>
+    <div style="margin:16px 0">${notes.length? notes.map(n=>`<div class="deadline-row"><span style="font-size:.85rem">${n.note}</span><span class="hint">${n.date}</span></div>`).join("") : `<p class="hint">Заметок пока нет.</p>`}</div>
+    <form id="noteForm"><div class="form-field"><label>Новая заметка</label><textarea name="note" placeholder="Например: показал прогресс в олимпиадной подготовке..." required></textarea></div><button class="btn btn-primary btn-sm" type="submit">Добавить заметку</button></form>`
+    : `<p class="hint">Нет учеников для отображения.</p>`}
+   </div>
+   <aside class="card" style="padding:16px">
+    <h4 style="font-size:.9rem;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px">Список учеников</h4>
+    ${students.map(s=>`<div class="lesson-item ${s.id===activeSid?'active':''}"><button data-coordstudent="${s.id}" style="text-align:left"><b style="font-size:.86rem">${s.name}</b><small>${s.grade||'—'} класс</small></button></div>`).join("")}
+   </aside>
+  </div>
+ </div>`;
+}
+
+/* ---------------------------- ИИ-ВИДЖЕТ --------------------------------- */
+function aiWidgetHTML(u){
+ const key = S.route==="course" ? S.params.id : "general";
+ const msgs = S.aiChats[key] || [];
+ const course = S.route==="course" ? DB.courses.find(c=>c.id===S.params.id) : null;
+ return `<button class="ai-fab" id="aiFab" title="AI-ассистент">${S.aiOpen? '✕' : icon('bot')}</button>
+ ${S.aiOpen? `<div class="ai-panel card">
+  <div class="ai-head"><b>${icon('bot')} AI-ассистент Ziyat</b><small>${course? 'Отвечает по уроку: '+course.title : 'Задай вопрос про учёбу или платформу'}</small></div>
+  <div class="ai-body" id="aiBody">
+   ${msgs.length? msgs.map(m=>`<div class="ai-msg ${m.role==='user'?'user':'bot'}">${escapeHtml(m.text).replace(/\n/g,'<br>')}</div>`).join("") : `<div class="ai-msg bot">Привет! Я помогу разобраться с материалом урока или подскажу, какую возможность выбрать. О чём хочешь спросить?</div>`}
+   ${S.aiTyping? `<div class="ai-msg bot"><div class="typing"><span></span><span></span><span></span></div></div>`:""}
+  </div>
+  <div class="ai-input-row"><input type="text" id="aiInput" placeholder="Спросите что-нибудь..."><button id="aiSend">➤</button></div>
+ </div>` : ""}`;
+}
+function escapeHtml(s){ return (s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+/* ---------------------------- МОДАЛЬНЫЕ ОКНА ----------------------------- */
+function modalHTML(u){
+ if(!S.modal) return "";
+ if(S.modal.type==="calAdd") return calAddModal();
+ if(S.modal.type==="oppForm") return oppFormModal(S.modal.data);
+ if(S.modal.type==="courseForm") return courseFormModal(S.modal.data);
+ return "";
+}
+function calAddModal(){
+ return `<div class="modal-overlay" id="modalOverlay"><div class="modal-box">
+  <button class="modal-close" id="modalClose">✕</button>
+  <h3 style="margin-bottom:16px">Новое событие</h3>
+  <form id="calEventForm">
+   <div class="form-field"><label>Название</label><input type="text" name="title" required placeholder="Например: Повторение алгебры"></div>
+   <div class="form-field"><label>Дата начала</label><input type="date" name="start" required value="${todayISO()}"></div>
+   <div class="form-field"><label>Дата окончания</label><input type="date" name="end" value="${todayISO()}"></div>
+   <div class="form-field"><label>Цвет</label><div class="color-swatch">${CAL_COLORS.map((c,i)=>`<span style="background:${c}" data-color="${c}" class="${i===0?'sel':''}"></span>`).join("")}<input type="hidden" name="color" value="${CAL_COLORS[0]}"></div></div>
+   <div class="form-field"><label>Заметка (необязательно)</label><textarea name="note"></textarea></div>
+   <button class="btn btn-primary" style="width:100%" type="submit">Добавить в календарь</button>
+  </form>
+ </div></div>`;
+}
+function oppFormModal(o){
+ const isNew=!o;
+ o = o || {id:"",title:"",dir:DIRS[0],grades:"9-11",deadline:todayISO(),desc:""};
+ return `<div class="modal-overlay" id="modalOverlay"><div class="modal-box wide">
+  <button class="modal-close" id="modalClose">✕</button>
+  <h3 style="margin-bottom:16px">${isNew?'Добавить':'Редактировать'} возможность</h3>
+  <form id="oppForm">
+   <input type="hidden" name="id" value="${o.id}">
+   <div class="form-field"><label>Название</label><input type="text" name="title" required value="${escAttr(o.title)}"></div>
+   <div class="grid grid-2">
+    <div class="form-field"><label>Направление</label><select name="dir">${DIRS.map(d=>`<option ${o.dir===d?'selected':''}>${d}</option>`).join("")}</select></div>
+    <div class="form-field"><label>Классы (напр. 9-11)</label><input type="text" name="grades" value="${o.grades}"></div>
+   </div>
+   <div class="form-field"><label>Дедлайн</label><input type="date" name="deadline" value="${o.deadline}"></div>
+   <div class="form-field"><label>Описание</label><textarea name="desc" required>${o.desc}</textarea></div>
+   <button class="btn btn-primary" style="width:100%" type="submit">Сохранить</button>
+  </form>
+ </div></div>`;
+}
+function courseFormModal(c){
+ const isNew=!c;
+ c = c || {id:"",title:"",subject:"STEM",cover:"📘",desc:"",lessons:[{id:uid("l"),title:"",yt:"",desc:""}],quiz:[]};
+ return `<div class="modal-overlay" id="modalOverlay"><div class="modal-box wide">
+  <button class="modal-close" id="modalClose">✕</button>
+  <h3 style="margin-bottom:16px">${isNew?'Добавить':'Редактировать'} курс</h3>
+  <form id="courseForm">
+   <input type="hidden" name="id" value="${c.id}">
+   <div class="form-field"><label>Название курса</label><input type="text" name="title" required value="${escAttr(c.title)}"></div>
+   <div class="grid grid-2">
+    <div class="form-field"><label>Направление</label><select name="subject">${DIRS.map(d=>`<option ${c.subject===d?'selected':''}>${d}</option>`).join("")}</select></div>
+    <div class="form-field"><label>Эмодзи-обложка</label><input type="text" name="cover" value="${c.cover}" maxlength="2"></div>
+   </div>
+   <div class="form-field"><label>Описание</label><textarea name="desc" required>${c.desc}</textarea></div>
+   <div class="form-field"><label>Уроки (Название | YouTube ID | Описание — по одному в строке)</label>
+    <textarea name="lessonsRaw" rows="4" placeholder="Введение | dQw4w9WgXcQ | Краткое описание урока">${c.lessons.map(l=>`${l.title} | ${l.yt} | ${l.desc}`).join("\n")}</textarea>
+    <p class="hint">YouTube ID — это часть ссылки после watch?v=</p>
+   </div>
+   <button class="btn btn-primary" style="width:100%" type="submit">Сохранить курс</button>
+  </form>
+ </div></div>`;
+}
+function escAttr(s){ return (s||"").replace(/"/g,"&quot;"); }
+
+/* ---------------------------- ОБРАБОТЧИКИ СОБЫТИЙ ------------------------- */
+function bindEvents(u){
+ document.querySelectorAll("[data-nav]").forEach(el=>el.addEventListener("click",e=>{
+  e.preventDefault(); const r=el.getAttribute("data-nav"); const id=el.getAttribute("data-id"); const cid=el.getAttribute("data-cid");
+  nav(r, id?{id}:(cid?{cid}:{}));
+ }));
+ const langSel=document.getElementById("langSelect");
+ if(langSel) langSel.addEventListener("change",e=>{ S.lang=e.target.value; DB.settings.lang=e.target.value; saveDB(); render(); });
+ const themeBtn=document.getElementById("themeToggle");
+ if(themeBtn) themeBtn.addEventListener("click",()=>{ const cur=DB.settings.theme==='dark'?'light':'dark'; DB.settings.theme=cur; document.documentElement.setAttribute("data-theme",cur); saveDB(); render(); });
+ ["logoutBtn","logoutBtn2"].forEach(id=>{ const b=document.getElementById(id); if(b) b.addEventListener("click",logout); });
+
+ /* auth */
+ document.querySelectorAll("[data-authtab]").forEach(b=>b.addEventListener("click",()=>{ S.authTab=b.getAttribute("data-authtab"); S.authError=null; render(); }));
+ const oG=document.getElementById("oauthGoogle"); if(oG) oG.addEventListener("click",()=>oauthDemo("google"));
+ const oA=document.getElementById("oauthApple"); if(oA) oA.addEventListener("click",()=>oauthDemo("apple"));
+ const lf=document.getElementById("loginForm"); if(lf) lf.addEventListener("submit",e=>{ e.preventDefault(); const f=new FormData(lf); const err=doLogin(f.get("email"),f.get("password")); if(err){S.authError=err; render();} });
+ const rf=document.getElementById("registerForm"); if(rf) rf.addEventListener("submit",e=>{ e.preventDefault(); const f=new FormData(rf); const err=doRegister(f.get("name"),f.get("email"),f.get("password"),f.get("confirm")); if(err){S.authError=err; render();} });
+
+ /* profile setup */
+ const pf=document.getElementById("profileForm");
+ if(pf){
+  let selInterests=[...(u?u.interests:[])];
+  document.querySelectorAll("#interestChips .check-chip").forEach(ch=>ch.addEventListener("click",()=>{ const v=ch.getAttribute("data-int"); ch.classList.toggle("active"); if(selInterests.includes(v)) selInterests=selInterests.filter(x=>x!==v); else selInterests.push(v); }));
+  pf.addEventListener("submit",e=>{ e.preventDefault(); const f=new FormData(pf); u.grade=f.get("grade"); u.interests=selInterests; u.goals=f.get("goals"); saveDB(); toast("Профиль сохранён"); nav("dashboard"); });
+ }
+ const spf=document.getElementById("settingsProfileForm");
+ if(spf){
+  let selInterests=[...u.interests];
+  document.querySelectorAll("#settingsInterests .check-chip").forEach(ch=>ch.addEventListener("click",()=>{ const v=ch.getAttribute("data-int"); ch.classList.toggle("active"); if(selInterests.includes(v)) selInterests=selInterests.filter(x=>x!==v); else selInterests.push(v); }));
+  spf.addEventListener("submit",e=>{ e.preventDefault(); const f=new FormData(spf); u.name=f.get("name"); u.grade=f.get("grade"); u.interests=selInterests; saveDB(); toast("Сохранено"); render(); });
+ }
+ ["fsMinus","fsReset","fsPlus"].forEach(id=>{ const b=document.getElementById(id); if(b) b.addEventListener("click",()=>{ let fs=DB.settings.fs||1; if(id==="fsMinus") fs=Math.max(.85,fs-.1); if(id==="fsPlus") fs=Math.min(1.3,fs+.1); if(id==="fsReset") fs=1; DB.settings.fs=fs; document.documentElement.style.setProperty("--fs",fs); saveDB(); }); });
+ const tg=document.getElementById("telegramToggle"); if(tg) tg.addEventListener("change",()=>{ DB.settings.telegram=tg.checked; saveDB(); toast(tg.checked?"Уведомления включены (демо)":"Уведомления выключены"); });
+
+ /* catalog */
+ const fDir=document.getElementById("fDir"); if(fDir) fDir.addEventListener("change",e=>{S.filterDir=e.target.value; render();});
+ const fGrade=document.getElementById("fGrade"); if(fGrade) fGrade.addEventListener("change",e=>{S.filterGrade=e.target.value; render();});
+ const fSort=document.getElementById("fSort"); if(fSort) fSort.addEventListener("change",e=>{S.filterSort=e.target.value; render();});
+ document.querySelectorAll("[data-fav]").forEach(b=>b.addEventListener("click",()=>{
+  if(!u){ nav("auth"); return; }
+  const id=b.getAttribute("data-fav"); if(u.favorites.includes(id)) u.favorites=u.favorites.filter(x=>x!==id); else u.favorites.push(id); saveDB(); render();
+ }));
+ document.querySelectorAll("[data-apply]").forEach(b=>b.addEventListener("click",()=>{
+  if(!u){ nav("auth"); return; }
+  const id=b.getAttribute("data-apply"); if(!u.applied.includes(id)){ u.applied.push(id); u.points=(u.points||0)+5; saveDB(); toast("Заявка отправлена! +5 баллов"); render(); }
+ }));
+
+ /* lessons */
+ document.querySelectorAll("[data-lesson]").forEach(b=>b.addEventListener("click",()=>{ const [cid,lid]=b.getAttribute("data-lesson").split("|"); S.courseTab[cid]=lid; S.quizResult=null; render(); }));
+ document.querySelectorAll("[data-donelesson]").forEach(b=>b.addEventListener("click",()=>{ const [cid,lid]=b.getAttribute("data-donelesson").split("|"); markLessonDone(cid,lid); render(); }));
+ const quizForm=document.getElementById("quizForm");
+ if(quizForm) quizForm.addEventListener("submit",e=>{
+  e.preventDefault(); const cid=document.getElementById("quizCourseId").value; const course=DB.courses.find(c=>c.id===cid);
+  const fd=new FormData(quizForm); const answers={}; course.quiz.forEach((q,i)=>{ answers[i]=Number(fd.get("q"+i)); }); S.quizAnswers=answers; submitQuiz(course); S.quizResult._course=cid;
+ });
+ const retryQuiz=document.getElementById("retryQuiz"); if(retryQuiz) retryQuiz.addEventListener("click",()=>{ S.quizResult=null; render(); });
+
+ /* calendar */
+ const calPrev=document.getElementById("calPrev"); if(calPrev) calPrev.addEventListener("click",()=>{ S.calMonth--; if(S.calMonth<0){S.calMonth=11;S.calYear--;} render(); });
+ const calNext=document.getElementById("calNext"); if(calNext) calNext.addEventListener("click",()=>{ S.calMonth++; if(S.calMonth>11){S.calMonth=0;S.calYear++;} render(); });
+ const calAdd=document.getElementById("calAdd"); if(calAdd) calAdd.addEventListener("click",()=>{ S.modal={type:"calAdd"}; render(); });
+ document.querySelectorAll("[data-evt]").forEach(el=>el.addEventListener("click",(e)=>{
+  e.stopPropagation(); const eid=el.getAttribute("data-evt"); const list=DB.calendarEvents[u.id]||[];
+  if(confirm("Удалить это событие?")){ DB.calendarEvents[u.id]=list.filter(x=>x.id!==eid); saveDB(); render(); }
+ }));
+
+ /* shop */
+ document.querySelectorAll("[data-buy]").forEach(b=>b.addEventListener("click",()=>{
+  const id=b.getAttribute("data-buy"); const item=SHOP_ITEMS.find(x=>x.id===id);
+  if(u.points>=item.cost && !u.purchased.includes(id)){ u.points-=item.cost; u.purchased.push(id); saveDB(); toast("Покупка совершена: "+item.name); render(); }
+ }));
+
+ /* AI widget */
+ const aiFab=document.getElementById("aiFab"); if(aiFab) aiFab.addEventListener("click",()=>{ S.aiOpen=!S.aiOpen; render(); const body=document.getElementById("aiBody"); if(body) body.scrollTop=body.scrollHeight; });
+ const aiSend=document.getElementById("aiSend"); const aiInput=document.getElementById("aiInput");
+ function sendAI(){
+  if(!aiInput || !aiInput.value.trim()) return;
+  const key = S.route==="course" ? S.params.id : "general";
+  const course = S.route==="course" ? DB.courses.find(c=>c.id===S.params.id) : null;
+  const lessonCtx = course ? course.lessons.find(l=>l.id===(S.courseTab[course.id]||course.lessons[0].id)) : null;
+  const text=aiInput.value; aiInput.value="";
+  askAI(key,text,lessonCtx);
+ }
+ if(aiSend) aiSend.addEventListener("click",sendAI);
+ if(aiInput) aiInput.addEventListener("keydown",e=>{ if(e.key==="Enter") sendAI(); });
+ const aiBodyEl=document.getElementById("aiBody"); if(aiBodyEl) aiBodyEl.scrollTop=aiBodyEl.scrollHeight;
+
+ /* modal generic */
+ const overlay=document.getElementById("modalOverlay"); if(overlay) overlay.addEventListener("click",e=>{ if(e.target===overlay){ S.modal=null; render(); } });
+ const modalClose=document.getElementById("modalClose"); if(modalClose) modalClose.addEventListener("click",()=>{ S.modal=null; render(); });
+ document.querySelectorAll(".color-swatch span").forEach(sw=>sw.addEventListener("click",()=>{
+  document.querySelectorAll(".color-swatch span").forEach(s=>s.classList.remove("sel")); sw.classList.add("sel");
+  document.querySelector('.color-swatch input[name=color]').value=sw.getAttribute("data-color");
+ }));
+ const calEventForm=document.getElementById("calEventForm");
+ if(calEventForm) calEventForm.addEventListener("submit",e=>{
+  e.preventDefault(); const f=new FormData(calEventForm);
+  if(!DB.calendarEvents[u.id]) DB.calendarEvents[u.id]=[];
+  DB.calendarEvents[u.id].push({id:uid("evt"),title:f.get("title"),start:f.get("start"),end:f.get("end")||f.get("start"),color:f.get("color"),note:f.get("note")});
+  saveDB(); S.modal=null; toast("Событие добавлено"); render();
+ });
+
+ /* admin tabs */
+ document.querySelectorAll("[data-admintab]").forEach(b=>b.addEventListener("click",()=>{ S.adminTab=b.getAttribute("data-admintab"); render(); }));
+ const addOppBtn=document.getElementById("addOppBtn"); if(addOppBtn) addOppBtn.addEventListener("click",()=>{ S.modal={type:"oppForm",data:null}; render(); });
+ document.querySelectorAll("[data-editopp]").forEach(b=>b.addEventListener("click",()=>{ const o=DB.opportunities.find(x=>x.id===b.getAttribute("data-editopp")); S.modal={type:"oppForm",data:o}; render(); }));
+ document.querySelectorAll("[data-delopp]").forEach(b=>b.addEventListener("click",()=>{ if(confirm("Удалить эту возможность?")){ DB.opportunities=DB.opportunities.filter(x=>x.id!==b.getAttribute("data-delopp")); saveDB(); render(); } }));
+ const oppForm=document.getElementById("oppForm");
+ if(oppForm) oppForm.addEventListener("submit",e=>{
+  e.preventDefault(); const f=new FormData(oppForm); const id=f.get("id");
+  const obj={id:id||uid("o"),title:f.get("title"),dir:f.get("dir"),grades:f.get("grades"),deadline:f.get("deadline"),desc:f.get("desc")};
+  if(id){ const idx=DB.opportunities.findIndex(x=>x.id===id); DB.opportunities[idx]=obj; } else DB.opportunities.push(obj);
+  saveDB(); S.modal=null; toast("Сохранено"); render();
+ });
+
+ const addCourseBtn=document.getElementById("addCourseBtn"); if(addCourseBtn) addCourseBtn.addEventListener("click",()=>{ S.modal={type:"courseForm",data:null}; render(); });
+ document.querySelectorAll("[data-editcourse]").forEach(b=>b.addEventListener("click",()=>{ const c=DB.courses.find(x=>x.id===b.getAttribute("data-editcourse")); S.modal={type:"courseForm",data:c}; render(); }));
+ document.querySelectorAll("[data-delcourse]").forEach(b=>b.addEventListener("click",()=>{ if(confirm("Удалить этот курс?")){ DB.courses=DB.courses.filter(x=>x.id!==b.getAttribute("data-delcourse")); saveDB(); render(); } }));
+ const courseForm=document.getElementById("courseForm");
+ if(courseForm) courseForm.addEventListener("submit",e=>{
+  e.preventDefault(); const f=new FormData(courseForm); const id=f.get("id");
+  const lessons=f.get("lessonsRaw").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{ const [title,yt,desc]=l.split("|").map(s=>(s||"").trim()); return {id:uid("l"),title:title||"Урок",yt:yt||"dQw4w9WgXcQ",desc:desc||""}; });
+  const existing = id ? DB.courses.find(x=>x.id===id) : null;
+  const obj={id:id||uid("c"),title:f.get("title"),subject:f.get("subject"),cover:f.get("cover")||"📘",desc:f.get("desc"),lessons: lessons.length?lessons:[{id:uid("l"),title:"Урок 1",yt:"dQw4w9WgXcQ",desc:""}], quiz:(existing&&existing.quiz)||[]};
+  if(id){ const idx=DB.courses.findIndex(x=>x.id===id); DB.courses[idx]=obj; } else DB.courses.push(obj);
+  saveDB(); S.modal=null; toast("Курс сохранён"); render();
+ });
+
+ /* coordinator */
+ document.querySelectorAll("[data-coordstudent]").forEach(b=>b.addEventListener("click",()=>{ S.coordStudent=b.getAttribute("data-coordstudent"); render(); }));
+ const noteForm=document.getElementById("noteForm");
+ if(noteForm) noteForm.addEventListener("submit",e=>{
+  e.preventDefault(); const f=new FormData(noteForm); const sid=S.coordStudent;
+  if(!DB.coordinatorNotes[sid]) DB.coordinatorNotes[sid]=[];
+  DB.coordinatorNotes[sid].push({date:fmtDate(todayISO()),note:f.get("note"),author:u.name});
+  saveDB(); toast("Заметка добавлена"); render();
+ });
+}
+
+/* ---------------------------- ИНИЦИАЛИЗАЦИЯ -------------------------------- */
+render();
+</script>
+</body>
+</html>
